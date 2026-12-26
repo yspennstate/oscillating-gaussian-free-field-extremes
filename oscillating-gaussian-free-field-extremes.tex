@@ -1,0 +1,2846 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in,headheight=12pt,footskip=29pt]{geometry}
+\usepackage{graphicx,booktabs,array,longtable}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered,unicode]{hyperref}
+\hypersetup{pdftitle={Oscillating extremes of the Gaussian free field in a mixing conductance model},
+ pdfauthor={Yitzchak Shmalo},
+ pdfsubject={Random conductances, local maxima, intermediate levels and homogenization}}
+\pagestyle{plain}
+\setlength{\emergencystretch}{1.7em}
+\setlength{\parskip}{1.5pt plus .5pt minus .5pt}
+\setlength{\parindent}{1.3em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 3pt}
+\setlength{\intextsep}{12pt plus 2pt minus 2pt}
+\clubpenalty=7000
+\widowpenalty=7000
+\displaywidowpenalty=7000
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\sph}{\mathbb S}
+\newcommand{\iu}{\mathrm i}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\DeclareMathAlphabet{\mathbf}{OT1}{cmr}{bx}{n}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<->cmbx10}{}
+
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\cN}{\mathcal N}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\sign}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\vv}{\vartheta}
+\newcommand{\ip}[2]{\langle#1,#2\rangle}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\cK}{\mathcal K}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\spt}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cW}{\mathcal W}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\Div}{\operatorname{div}}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathsf F}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\w}{\omega}
+\newcommand{\bg}{g_{\rm b}}
+\newcommand{\gh}{g_*}
+\newcommand{\ch}{c_*}
+\newcommand{\Qg}{\mathsf Q}
+\newcommand{\oP}{o_{\PP}}
+\title{Oscillating extremes of the Gaussian free field in a mixing conductance model}
+\author{Yitzchak Shmalo}
+\begin{document}
+\begin{center}
+{\LARGE Oscillating extremes of the Gaussian free field\par\vspace{3pt}in a mixing conductance model\par}
+\vspace{.9em}
+{\large Yitzchak Shmalo\footnotemark\par}
+\vspace{.32em}
+\vspace{.45em}
+{\normalsize 24 December 2026\par}
+\end{center}
+\footnotetext{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\begin{abstract}
+We give a negative answer to Problem 16.10 of Biskup's lectures
+on the two-dimensional discrete Gaussian free field. In a stationary
+mixing, uniformly elliptic environment, even the maximum divided by
+the logarithm of the side length can oscillate at leading order.
+The site conductances sum to one, the law has all the symmetries of the
+square, and every edge weight can lie arbitrarily close to one quarter.
+We identify the entire interval of subsequential speeds, realize
+any prescribed ratio of its endpoints and compute a two-point limit
+law along a sequence of sizes. We count local maxima in bounded height
+windows inside a square with the paired pattern, allowing any
+uniformly elliptic exterior with unit site sums. In the full-interval
+examples, at every positive limiting centering speed, no positive
+scalar normalization gives a nonzero limit for either the site measure
+or the local-maximum measure with subpower radius. For each prescribed
+polynomial rate of mixing between boxes of diameter at most their
+separation, a separate example with sufficiently large contrast rules
+out the usual intermediate-level normalization at some level for each
+variance coefficient. It also rules out a nonzero limit of the unscaled
+local-maximum measure for every positive limiting centering speed
+and every subpower radius. For the divergence-form
+field we determine the sharp leading speed bound as a function
+of this rate, the effective conductivity and the lower
+ellipticity bound.
+\end{abstract}
+\section{Two speeds in one medium}\label{sec:intro}
+
+A random walk in a fixed, typical part of a stationary medium can
+have a deterministic large-scale diffusion matrix. The highest value
+of a field in a growing box can occur in a part of the medium that
+the walk from a typical point hardly sees. We construct an example
+where this distinction changes the leading order of the maximum.
+The same example changes the number of high points in a bounded
+interval of heights by a power of the side length.
+
+\noindent\textbf{Earlier work.} Andres, Deuschel and Slowik~\cite[Theorem~1.3(i)]{ads} obtained
+the logarithmic Green function asymptotic at a fixed pole.
+Peter and Slowik~\cite[Theorem~1.13]{ps} give an upper bound uniform
+in both poles. Schweiger and Zeitouni~\cite[Theorem~1.9]{sz} proved
+a centered maximum limit for independent conductances under their
+density and ellipticity assumptions. They also warned that ergodicity
+alone offers too little control. Here even mixing allows two different
+leading speeds. The two-atom law below disproves the conjectured
+quenched limit of Andres, Slowik and Sokol~\cite[Conjecture~1.16]{ass}.
+
+\subsection{The field and the question}
+\leavevmode\phantomsection\label{def:field}
+On the square lattice $\Z^2$ let $c_e=c(e)$ be the conductance
+of the undirected nearest-neighbor edge $e$. We impose
+\begin{equation}\label{eq:site}
+  c_e\ge c_->0,\qquad \sum_{y\sim x}c_{\{x,y\}}=1
+  \quad\text{at every site }x .
+\end{equation}
+\leavevmode\phantomsection\label{def:walk}
+Let $I$ denote the identity. Write $P(x,y)=c_{\{x,y\}}$ for neighbors and zero otherwise.
+For a finite set $U$ the restriction $P_U$ kills the walk when it
+leaves $U$. The discrete Gaussian free field (DGFF) $H^U$ is centered
+Gaussian, zero off $U$, with covariance
+\begin{equation}\label{eq:green}
+  G_U=(I-P_U)^{-1}.
+\end{equation}
+In particular $P$ is symmetric. The inverse in \eqref{eq:green}
+is exactly the discrete-time walk Green function, with no site
+weight needed to make it symmetric. This choice removes a potential
+normalization ambiguity in Problem 16.10 of Biskup~\cite{bis}.
+
+\leavevmode\phantomsection\label{def:domain}
+Use $D=(0,1)^2$ and $D_N=\{2,\ldots,N-2\}^2$ for integral
+$N\ge4$. This satisfies the strict boundary convention in
+\cite[Definition 1.16]{bis}. Write
+\begin{equation}\label{eq:max}
+ H=H^{D_N},\qquad M_N=\max_{x\in D_N}H_x,\qquad
+ m_N=\E_{\w}M_N,\qquad s_N=m_N/\log N .
+\end{equation}
+\leavevmode\phantomsection\label{def:law}
+Here and below $\w$ is the environment, with law $\Q$.
+We use $\PP_\w,\E_\w$ for probability and expectation over
+the field at fixed $\w$ (quenched) and $\Q\PP_\w$ for the joint
+law (annealed). We abbreviate convergence to zero in quenched
+probability by $\oP(1)$. We write $\log$ for the natural logarithm.
+
+Problem 16.10 asks whether stationarity, ergodicity and uniform
+ellipticity suffice for quenched analogues of the intermediate-level
+and extremal-process theorems in those lectures. The
+answer is negative, even with the extra restriction \eqref{eq:site}.
+
+\leavevmode\phantomsection\label{def:mixing}
+By mixing we mean that the probability of the intersection of
+one fixed event with a translate of another tends to the product
+of their probabilities as the translation tends to infinity.
+The first result describes how much the speed itself can vary.
+
+\begin{theorem}[A full interval of speeds]\label{th:interval}
+For every $\Gamma>1$ there is a translation invariant, mixing law
+satisfying \eqref{eq:site}, invariant also under all rotations and
+reflections of the square lattice, with deterministic constants
+$0<s_-<s_+$ and $s_+/s_-=\Gamma$. For $\Q$-almost every environment
+the set of subsequential limits of $s_N$ is $[s_-,s_+]$ and
+\begin{equation}\label{eq:self}
+     M_N/\log N-s_N=\oP(1).
+\end{equation}
+The limit set is therefore the same if one takes subsequential
+limits of $M_N/\log N$ in quenched probability to constants.
+\leavevmode\phantomsection\label{def:tolerance}
+In particular there are examples with
+$\sup_e|c_e-1/4|<\eps$ for each $\eps>0$, with a suitably chosen
+$\Gamma>1$.
+\end{theorem}
+
+\leavevmode\phantomsection\label{def:weak}
+Write $\Law$ for distribution, $\Longrightarrow$ for weak convergence
+and $\delta_z$ for unit mass at $z$.
+\begin{theorem}[Two atoms at a prescribed sequence of scales]\label{th:atoms}
+For each law constructed in Theorem~\ref{th:interval} there is a
+deterministic increasing sequence $N_j$ such that for fixed $u>0$,
+with $n_j=\lfloor uN_j\rfloor$,
+\begin{equation}\label{eq:atoms}
+ \Law_{\Q\PP_\w}\left(\frac{M_{n_j}}{\log n_j}\right)
+ \ \Longrightarrow\
+ e^{-u^2}\delta_{s_-}+(1-e^{-u^2})\delta_{s_+}.
+\end{equation}
+The same limit holds for the empirical distribution of
+$s_{n_j}$ over $j$ in a single typical environment. \phantomsection\label{def:threshold}
+For finitely
+many $u$ the joint limit chooses the upper value precisely for
+$u\ge T$, with a common random threshold
+$\Prob(T>u)=e^{-u^2}$. This last assertion holds under any coupling
+of the fields with the indicated conditional marginals.
+\end{theorem}
+
+\leavevmode\phantomsection\label{def:class}
+There is also a sharp boundary for the whole class of
+divergence-form fields, where the energy matrix itself defines
+the precision without a restriction on site sums. Suppose the
+law has the symmetries above, the conductances lie in
+$[c_-,c_+]$ with $0<c_-<c_+<\infty$ and the dependence of two boxes
+of diameter at most their separation $r$ decays as $O(r^{-\beta})$
+in the sense of \eqref{eq:mix}. Write $\ch$ for the effective scalar
+conductivity, defined by \eqref{eq:eff} below.
+\begin{theorem}[Sharp mixing threshold for the energy model]\label{th:main}
+Fix $c_-<\ch<c_+$ and $\beta>0$. Consider the following property
+of a law. For $\Q$-almost every environment, $s_N$ converges to
+$2/\sqrt{2\pi\ch}$ and $M_N/\log N$ converges to the same
+constant in quenched probability as in \eqref{eq:self}.
+This property holds for every such ergodic law if and only if
+\begin{equation}\label{eq:critical}
+             \beta\ \ge\ 2(\ch/c_- -1).
+\end{equation}
+Below this threshold some such laws have oscillating speeds.
+The largest possible upper speed is attained and is given by
+Theorem~\ref{th:sharp}.
+\end{theorem}
+
+In particular the threshold uniform over the whole ellipticity
+interval is $2(c_+/c_--1)$, by letting $\ch$ approach $c_+$.
+The upper bounds include the site-normalized case. The sharpness
+construction for Theorem~\ref{th:main} allows variable site
+sums, while the oscillation in Theorems~\ref{th:interval}
+and \ref{th:atoms} respects \eqref{eq:site}.
+
+The main feature of \eqref{eq:atoms} is that both atoms occur
+at the \emph{leading} scale. Changing a second-order centering
+cannot reconcile them. This does not by itself settle all
+formulations of the two questions about point measures. For
+example, the tallest peak could escape every compact height
+window. We address that issue directly in Section~\ref{sec:peak}.
+
+\subsection{Idea of the construction}
+A mark at a rare face changes a square of side a little less than
+$N_j$. Within that square, most of the transition probability
+can go back and forth along disjoint pairs of sites. Diffusion
+on scales longer than a pair is slower. The variance of the
+Dirichlet field at the center grows faster with the logarithm of the
+size. A square that occupies vanishing relative area can then
+dominate the maximum. Marks sufficiently far apart in scale leave
+other sizes where the maximum has the speed predicted by the
+stationary effective matrix.
+
+There are two technical difficulties. At an interface between two
+patterns a comparison with the smallest allowed conductance can
+be expensive. We choose the pairing so that this expense is
+strictly less than a factor $3/2$ in the variance. The deficit in
+the number of sites near an interface then compensates for it.
+To count local maxima in a narrow height interval we first find
+many possible locations using logarithmic height bands. We then
+shift each candidate by its own independent Gaussian variable,
+keeping the maximizing site fixed on a smaller square.
+
+
+\leavevmode\phantomsection\label{def:conventions}
+We use $\Z$ and $\R$ for the integers and reals. We write $\exp(u)=e^u$ and use $\pi$ for the circle constant.
+The symbols $\lfloor u\rfloor$ and $\lceil u\rceil$ round down
+and up to an integer. Letters $i,k,l$
+usually index sites, scales or summands. We write $|x|$ for the Euclidean norm, $|x|_\infty$ for the
+maximum norm and $|E|$ for cardinality or area according to
+context. A square $Q_r(x)$ contains the lattice sites at maximum
+distance at most $r$ from $x$. Its central half has half the
+side length and the same center, up to rounding.
+We use $C,C'$ for finite constants and $c$ for a strictly positive
+constant, allowed to change between formulas. Constants can depend on
+the fixed law. The symbols $O(\cdot)$ and $o(\cdot)$ denote a bounded
+ratio and a ratio tending to zero, respectively. Subscripts on $C$ or $O$ indicate allowed
+parameter dependence. We write
+$\asymp$ for upper and lower bounds by positive constant multiples.
+
+\section{The two point measures}\label{sec:measures}
+
+\leavevmode\phantomsection\label{def:measures}
+Write $H_x,H_y$ for the field at a site and a comparison site.
+Let $a_N$ be a spatially common centering, $K_N>0$ a scalar and
+$r_N>0$ a radius. They may depend on the environment. With $H=0$
+off $D_N$ set
+\begin{equation}\label{eq:peaks}
+ \mathcal P_N =
+ \left\{x\in D_N:\, H_x\ge H_y
+                 \text{ for every } |y-x|<r_N\right\},
+\end{equation}
+\begin{equation}\label{eq:mu}
+ \mu_N = K_N^{-1}\sum_{x\in D_N}\delta_{(x/N,H_x-a_N)},\qquad
+ \nu_N = \sum_{x\in\mathcal P_N}\delta_{(x/N,H_x-a_N)} .
+\end{equation}
+\leavevmode\phantomsection\label{def:subpower}
+Call the radius subpower if $\log(2+r_N)=o(\log N)$. This includes
+$r_N=\log N$ and also any sequence tending to zero, in which case
+\eqref{eq:peaks} eventually selects every site. We use continuous
+compactly supported tests on $D\times\R$, and in one statement also
+on $D\times(\R\cup\{+\infty\})$. A nonzero limit means a random
+locally finite measure whose law is not concentrated at zero.
+
+Biskup and Louidor~\cite[Theorem~2.1]{bli} obtained the
+intermediate-level limit for the ordinary DGFF. The analogue
+of \cite[Theorem~2.7]{bis} uses a variance coefficient
+$g>0$, a level $\lambda\in(0,1)$ and the choices
+\begin{equation}\label{eq:biscale}
+   a_N=(2\lambda\sqrt g+o(1))\log N,\qquad
+   K_N=\frac{N^2}{\sqrt{\log N}}\exp\left(-\frac{a_N^2}{2g\log N}\right)
+       =N^{2(1-\lambda^2)+o(1)} .
+\end{equation}
+The proposed spatial measure gives positive mass to every nonempty
+open subset. The analogue of \cite[Theorem 9.3]{bis} records one
+local maximum per cluster, with a mark describing the field
+differences from that maximum. Its position-height projection has
+a nonzero, locally finite limit. The usual centering has leading
+term $2\sqrt g\log N$.
+
+
+\begin{theorem}[Failure on compact height windows]\label{th:failure}
+For each law constructed in Section~\ref{sec:law} with $A=1$
+and the strict gap \eqref{eq:gap}, the following conclusions hold
+for $\Q$-almost every environment.
+\begin{enumerate}
+\item \phantomsection\label{def:speed}
+If $a_N/\log N\to v>0$, neither $\mu_N$ nor $K_N^{-1}\nu_N$
+has a nonzero limit in law for any $K_N>0$ and any subpower radius.
+Tests on $D\times\R$ suffice.
+\item If tests extending to $+\infty$ are allowed, $\nu_N$ has
+no nonzero limit in law for any sequence of centerings $a_N$
+and any subpower radius.
+\end{enumerate}
+\leavevmode\phantomsection\label{def:boxmix}
+For every $\beta>0$ there is also an example with the following
+bound on the law of the conductances. If $E,F$ are events on edge
+sets of diameter at most $r$, separated by distance at least $r$,
+then for all $r\ge 1$
+\begin{equation}\label{eq:mix}
+   \big|\Q(E\cap F)-\Q(E)\Q(F)\big|\le C r^{-\beta}.
+\end{equation}
+In this example the speeds oscillate at leading order, the limit
+with \eqref{eq:biscale} fails for each $g>0$ at some $\lambda\in(0,1)$,
+and $\nu_N$ has no nonzero limit at any positive centering speed
+for any subpower radius, even on compact height windows. Part 2 holds as well.
+\end{theorem}
+
+We measure set distances and diameters in \eqref{eq:mix} using the
+maximum norm on edge midpoints. The supremum over sets of unrestricted
+size is not treated here. The assertion with arbitrarily
+small contrast and the assertion with arbitrarily large $\beta$
+use different parameters.
+
+\begin{remark}[Reading the marked statement]\label{rem:reading}
+In Biskup's lectures \cite[pp.~114--115, (9.6)--(9.8)]{bis}
+each mark coordinate takes values in $[-\infty,+\infty]$.
+\leavevmode\phantomsection\label{def:marksbl}
+Their product is compact. A continuous test of compact support in
+$D\times\R$ extends by zero to the spatial boundary and to height
+$+\infty$, and constantly in the marks. It is thus a compactly
+supported test for Theorem~9.3 of those lectures. Integrating out the
+probability law of the marks leaves the position-height intensity
+$Z^D(\dd x)e^{-\alpha h}\dd h$, where $Z^D$ is the random spatial intensity,
+$Z^D(D)>0$ almost surely, $h$ denotes height and $\alpha=2/\sqrt g$.
+
+The printed condition $r_N\to0$ in that theorem makes every site
+a peak for the open balls in (9.6). Biskup and Louidor
+\cite[(1.4), (2.3) and Theorem~2.1]{bl} use closed balls,
+$r_N\to\infty$ and $r_N/N\to0$. Taking $r_N=\log N$ suffices
+for this formulation, since the peak estimates apply equally to
+closed neighborhoods contained in a subpower square. Both radius
+conventions are therefore covered. With the ordinary real mark
+coordinates written in \cite[(2.3)]{bl}, the countable product
+has no nonempty relatively compact open set. In that notation the
+obstruction concerns the projection and any marked convergence
+that implies convergence of the projection.
+\end{remark}
+
+\subsection{Prior work and scope}
+Theorem~\ref{th:atoms} disproves Conjecture~1.16 of Andres,
+Slowik and Sokol~\cite{ass}. 
+\leavevmode\phantomsection\label{def:conjecture}
+The environment is stationary and
+ergodic, every edge is open and uniform ellipticity gives their
+moment condition (1.14), for example with moment exponents $p=q=3$ in dimension two.
+By \eqref{eq:site} their Dirichlet precision is $I-P_U$.
+Write $X_n$ for their maximum on $[-n,n]^2\cap\Z^2$.
+Their proposed quenched limit would make $X_n$ tight after
+subtracting a deterministic centering asymptotic to
+$2\sqrt{\bar g}\log n$ for their constant $\bar g$.
+Thus $X_n/\log n$ would converge in quenched probability to
+$2\sqrt{\bar g}$ almost surely in the environment, and hence in
+annealed probability by bounded convergence.
+
+For the even sizes in \eqref{eq:scales} put $n=N_j/2-2$.
+Translation by $(n+2,n+2)$ takes their square exactly to $D_{N_j}$.
+Stationarity gives equality in \emph{annealed} law of $X_n$ and
+$M_{N_j}$ at each $j$. Since $\log n/\log N_j\to1$,
+\eqref{eq:atoms} at $u=1$ gives masses $e^{-1}$ and $1-e^{-1}$
+at two distinct speeds, a contradiction even for conductances
+arbitrarily close to $1/4$. This does not affect the continuum
+and off-diagonal limits in \cite[Theorems~1.11 and 1.13]{ass}.
+
+The distinction is between a fixed observation point and a choice
+from order $N^2$ sites. Andres, Deuschel and Slowik~\cite{ads}
+obtain logarithmic Green kernel asymptotics under moment assumptions.
+The comparison after (2.20) in their proof of Theorem~1.3
+translates the environment to the pole. The scale beyond which
+the estimate holds can depend on that translate. This gives no
+uniform onset over a growing set of poles.
+
+\leavevmode\phantomsection\label{def:ps}
+Peter and Slowik~\cite[Theorem~1.13 and Remark~1.15(ii)--(iv)]{ps}
+prove a near-diagonal upper bound uniform in both poles beyond
+a common random scale. In dimension two the logarithmic coefficient
+$2C_{\rm HK}$ comes from a heat kernel bound. As they explain,
+this coefficient need not be sharp, and the available estimates
+give no tail control on the random error. These limitations matter
+for the centered maximum. Their scaling limits for nonlinear
+functionals, including Wick powers, concern a different limit.
+
+Schweiger and
+Zeitouni~\cite[Theorem 1.9 and the discussion following Question 1.10]{sz}
+treat the maximum in an independent random conductance setting.
+They already point out the importance of quantitative assumptions
+beyond ergodicity for the needed covariance control. The construction
+below turns this issue into oscillation of the leading constant and
+incompatibility of limits for the two point measures. It does not
+contradict a result under independence.
+
+The cost allocation in Section~\ref{sec:sharp} is related to the
+scale-dependent Gaussian fields of Arguin and Ouimet.
+They obtained both the leading maximum and the high-point exponent
+for deterministic variance profiles~\cite[Theorems~1.2 and 1.3]{ao}.
+Here the low-conductance regions are sparse and their locations
+are random. Their abundance constrains the cost that can be paid
+before resolving the field inside one region.
+
+The proof of Theorem~\ref{th:failure} uses only
+Sections~\ref{sec:law}--\ref{sec:failproof}. The sharpening to the
+interval and two-atom theorems uses stationary variational formulas
+and a separate estimate close to patch boundaries. In particular, the
+negative answer does not require a theorem on the distribution of
+centered maxima in a periodic medium.
+
+\section{A mixing conductance law}\label{sec:law}
+
+\subsection{A periodic pattern with a controlled lower bound}
+\leavevmode\phantomsection\label{def:pair}
+Set $c_0=1/4$. Choose $0<a<c_0$, write $q=c_0-a$ and set
+$b'=1-3a=c_0+3q$. In the horizontal pattern every vertical
+conductance is $a$. Horizontal edges alternate $b',a,b',a,\ldots$
+along each row in the same phase. Each site has one partner joined
+by an edge of weight $b'$. There are two choices of phase, and
+rotating gives two more patterns. Put
+\begin{equation}\label{eq:paired}
+ h=\left(\frac{1/a+1/b'}2\right)^{-1},\qquad
+ C_{\rm p}=\diag(h,a),\qquad
+ g_0=\frac1{2\pi c_0},\qquad
+ g_1=\frac1{2\pi\sqrt{ha}} .
+\end{equation}
+Here $\diag$ forms a diagonal matrix from the listed entries.
+For a vertical pattern exchange the entries of $C_{\rm p}$.
+The harmonic mean $h$ arises because the horizontal edges are in
+series. We verify the coefficient $g_1$ directly in
+Section~\ref{sec:flows}. We have $h\le c_0+q$, so
+$ha\le c_0^2-q^2<c_0^2$. Also $h/a<2$. In particular $g_1>g_0$
+and $g_1\to\infty$ as $a\downarrow0$.
+
+\leavevmode\phantomsection\label{def:face}
+Index a lattice face $f$ by its lower left corner. For a horizontal
+pattern assign $F^{\rm p}(f)=3q$ when its lower horizontal edge is
+strong and $-q$ otherwise. For a vertical pattern assign $-3q$ when
+its left edge is strong and $q$ otherwise. For a general real face
+field $F$ define the edge weights by
+\begin{equation}\label{eq:face}
+ c_e=c_0+\sigma_e\frac{F(f)+F(f')}{2},\qquad
+ \sigma_e=
+ \begin{cases}
+ +1&\text{on horizontal edges},\\
+ -1&\text{on vertical edges}.
+ \end{cases}
+\end{equation}
+The faces $f,f'$ flank $e$. A face at a given corner contributes
+once with each sign, so the site sum is identically one.
+Substitution of $F^{\rm p}$ gives exactly the paired pattern.
+
+\subsection{Marks, priority and taper}
+\leavevmode\phantomsection\label{def:scales}
+Fix $0<A\le1$. For integers $j\ge j_0$ take
+\begin{equation}\label{eq:scales}
+ N_j=2^{2^{j^2}},\qquad
+ R_j=\begin{cases}
+  \lfloor N_j/j^3\rfloor & A=1,\\
+  \lfloor N_j^A\rfloor & 0<A<1 .
+ \end{cases}
+\end{equation}
+The initial index $j_0$ will be taken large. We use that
+$\log N_{j-1}=o(\log N_j)$, $\log R_j/\log N_j\to A$
+and $\sum_j j(R_j/N_j)^2<\infty$.
+
+\leavevmode\phantomsection\label{def:marks}
+Independently for every face and every scale $j$, mark the face
+with probability $N_j^{-2}$. Give each mark an independent uniform
+priority in $(0,1)$ and an independent uniform choice of the four
+pairings. The phase is chosen relative to the marked face. A mark
+covers the faces at maximum distance at most $R_j$. At each face,
+use the mark of largest scale covering it and within that scale
+the highest priority. Denote the winning mark, including its
+identity, by $L(f)$ and use $L(f)=0$ when there is none. This
+is unambiguous almost surely by summability of the probabilities
+of coverage at a fixed face, countability and continuity of the
+priorities.
+
+\leavevmode\phantomsection\label{def:taper}
+Let $W$ be a fixed positive integer. At faces with a winner set
+\begin{equation}\label{eq:taper}
+ w(f)=\min\left(1,\frac{\dist_\infty(f,\{f':L(f')\ne L(f)\})}{W}\right),
+ \qquad F(f)=w(f)F^{\rm p}_{L(f)}(f).
+\end{equation}
+Take distance to the empty set to be infinite.
+The second factor is the periodic face value for that mark.
+Use $F=0$ on uncovered faces. Fix $\kappa=1/50$ and choose
+$3q/W\le\kappa a$. For adjacent faces with the same winner the
+two taper factors differ by at most $1/W$. Replacing one by the
+other in \eqref{eq:face} gives a convex combination of $c_0$ and a
+periodic weight and costs at most $3q/(2W)$. Across distinct labels
+each contributing factor is at most $1/W$. Thus \eqref{eq:site}
+holds with
+\begin{equation}\label{eq:floor}
+ c_-=(1-\kappa)a,\qquad g_{\rm w}=\frac1{2\pi c_-},\qquad
+ K=\frac{g_{\rm w}}{g_1}=\frac{\sqrt{h/a}}{1-\kappa}<\frac32 .
+\end{equation}
+Throughout the lattice $|c_e-c_0|\le3q$. The taper is important.
+Abruptly terminating a row of large face values need not preserve
+positivity.
+
+\subsection{Stationarity and decay of dependence}
+The face vectors containing all marks are independent and
+identically distributed. The rule is translation equivariant.
+The uniform pairing choice also gives all lattice symmetries,
+since interchanging the coordinate axes changes both the sign
+of the prescribed face values and the orientation sign.
+Every event can be approximated in probability by one depending
+on finitely many inputs. Two such events become independent
+under sufficiently large relative translations. This proves mixing
+and hence ergodicity.
+
+For \eqref{eq:mix}, take $r$ large compared to $W$ and truncate
+the rule by discarding all scales with $R_i\ge r/10$.
+The two truncated events depend on disjoint inputs. In either box
+the probability of any change is at most
+\begin{equation}\label{eq:mixbound}
+ C\sum_{i:R_i\ge r/10}(R_i/N_i)^2,
+\end{equation}
+since a mark would have to cover a face within $W+2$ of the
+box. For $A<1$ this is $O(r^{-2(1-A)/A})$ by \eqref{eq:scales}.
+We may therefore take $A=2/(2+\beta)$ for any prescribed
+$\beta>0$. All later choices of contrast and starting index leave
+this exponent unchanged.
+
+\subsection{A gap in speeds}
+\leavevmode\phantomsection\label{def:gap}
+First choose $a$ so that $A^2g_1>g_0$. For $A=1$ any $a<c_0$
+will do. Next take $j_0$ so large that
+\begin{equation}\label{eq:gap}
+ p=2\sum_{i\ge j_0}\frac{(2R_i+1)^2}{N_i^2},\qquad
+ \bg=g_0\left[1+(c_0/c_- -1)p\right]<A^2g_1 .
+\end{equation}
+The number $p$ bounds the probability that at least one of the
+faces flanking a given edge is covered. Write
+\begin{equation}\label{eq:speeds}
+            b=2\sqrt{\bg},\qquad d=2A\sqrt{g_1}.
+\end{equation}
+The numbers $b<d$ suffice for the point-measure contradictions.
+We do not identify $b$ with the actual lower speed.
+
+\leavevmode\phantomsection\label{def:events}
+Choose two disjoint closed squares $L_1,L_2\subset D$ with
+positive separation and positive side lengths. At $N=N_j$
+consider the following events for scale $j$ in the enlargement
+$[-N,2N]^2$. Event $E_j^0$ has no mark there. Event $E_j^i$
+for $i=1,2$ has exactly one mark there, lying in the central
+half of $NL_i$. For each type the probabilities stay bounded away
+from zero. Indeed the empty probability tends to $e^{-9}$ and the
+one-mark probability to $e^{-9}$ times the area of the indicated
+smaller square in $D$. The scales are independent, so each type
+occurs infinitely often almost surely. Marks at larger scales
+reach within $W+2$ of $D_N$ only finitely often along $N_j$,
+almost surely. To see this, sum the bound
+$C\sum_{k>j}(R_k/N_k)^2$ over $j$ and use Borel--Cantelli.
+Here $R_{j+1}\gg N_j$ by \eqref{eq:scales}.
+
+Consequently along $E_j^i$, for large $j$, a square of radius
+$\lfloor R_j/2\rfloor$ inside $NL_i$ has the exact paired pattern
+on all edges touching it. All earlier scales are overridden there.
+Outside $NL_i$ only scales smaller than $j$ matter.
+
+\section{Logarithmic energies and a periodic square}\label{sec:flows}
+
+\subsection{Energy and projection}
+\leavevmode\phantomsection\label{def:energy}
+Orient each edge in a positive coordinate direction, writing $e_i$
+for the $i$th coordinate unit vector, $i=1,2$. For $e=(z,z+e_i)$ write
+$\nabla f(e)=f(z+e_i)-f(z)$. A current $J(e)$ has divergence
+$\Div J$ equal to outgoing minus incoming current. Put
+\begin{equation}\label{eq:energy}
+ \EE(f)=\sum_e c_e\nabla f(e)^2,\qquad
+ \EE^\vee(J)=\sum_e J(e)^2/c_e .
+\end{equation}
+For the Dirichlet problem $f$ is zero on $U^c$ and only edges
+meeting $U$ count. \phantomsection\label{def:charge}
+Write $\ip{\cdot}{\cdot}$ for the Euclidean inner product and
+$\var$ for variance, conditional on the environment for the DGFF.
+For any charge $\zeta$ on $U$,
+\begin{equation}\label{eq:dual}
+ \var\left(\sum_{x\in U}\zeta_x H^U_x\right)
+ =\max_f\left\{2\sum_x\zeta_x f(x)-\EE(f)\right\}
+ =\min_{\Div J|_U=\zeta}\EE^\vee(J) .
+\end{equation}
+Indeed $\EE(f)=\ip{f}{(I-P_U)f}$ by \eqref{eq:site}.
+The maximizer $G_U\zeta$ induces the current
+$-c\nabla G_U\zeta$. Summation by parts makes this current
+orthogonal in the flow norm to every change with divergence zero
+on $U$, proving both equalities.
+
+\leavevmode\phantomsection\label{def:proj}
+In the inner product with squared norm $\EE$, the field has a
+standard normal coefficient along each member of any orthonormal
+basis, independently. This follows from its density proportional
+to $\exp(-\EE(f)/2)$. For pairwise disjoint boxes with no edge
+between them the subspaces of functions supported on the respective
+boxes are mutually orthogonal. Their Gaussian projections are
+independent zero-boundary fields and the remainder is independent
+of all of them. We will also use that enlarging a Dirichlet domain
+increases the variance of every linear functional on the old domain,
+by the maximum in \eqref{eq:dual}.
+
+\subsection{Radial currents}
+\leavevmode\phantomsection\label{def:radial}
+Write $\det$ for determinant and a superscript $\mathsf T$ for
+transpose. For a positive diagonal matrix $B$ of order two put
+\begin{equation}\label{eq:flow}
+ g(B)=\frac1{2\pi\sqrt{\det B}},\quad
+ \rho_B(z)=|B^{-1/2}z|,\quad
+ j_B(z)=\frac{g(B)z}{\rho_B(z)^2}
+      = B\nabla_{\R^2}\big(g(B)\log\rho_B(z)\big),\quad z\ne0.
+\end{equation}
+\leavevmode\phantomsection\label{def:isoflux}
+In particular $j_I(y)=y/(2\pi |y|^2)$ for $y\ne0$.
+The continuous divergence vanishes off zero and the outward flux
+about zero is one. For instance, transform $z=B^{1/2}u$ and compute
+the flux in the $u$ coordinates. \phantomsection\label{def:latticeflux}
+Let $J_B^x(e)$ be the integral of
+the normal component of $j_B(\cdot-x)$ over the common side of the
+two unit cells centered at the endpoints of $e$, in the direction
+of the edge. Then $\Div J_B^x=\delta_x$ on the lattice. Restriction
+to edges meeting $U$ gives an admissible flow to the wired boundary.
+In particular $J_I^x$ is the ordinary radial flow and $J_{tI}^x=J_I^x$
+for $t>0$.
+
+\begin{lemma}[Annular costs]\label{le:radial}
+Use the edge midpoint $z_e$ for distances. On a full annulus
+$r\le |z_e-x|\le t$, $1\le r<t$, the energy of $J_B^x$ is
+$g(B)\log(t/r)+O(1)$ in each of the following cases.
+\begin{enumerate}
+\item The two conductances are constant in their respective
+directions with diagonal matrix $B$.
+\item The pattern is paired with $B=C_{\rm p}$.
+\end{enumerate}
+The bounds hold also with either radius multiplied by a bounded
+factor bounded away from zero, or with square boundaries, with
+the natural restriction to nested regions. Moreover
+$|J_B^x(e)|\le C/(1+|z_e-x|)$. In particular
+$\var(H_x)\le g_{\rm w}\log N+O(1)$ for all $x\in D_N$.
+\end{lemma}
+
+\begin{proof}
+At distance $s\ge2$ from the source, $j_B$ has size at most
+$C/s$ and derivative at most $C/s^2$. Replacing a side integral by
+the midpoint value costs $O(s^{-2})$, hence $O(s^{-3})$ after
+squaring. For the paired pattern the reciprocals of the horizontal
+weights have mean $1/h$ over two successive edges. Grouping edges
+in pairs therefore replaces the reciprocals by their mean at the
+same $O(s^{-3})$ error per pair. The other direction is constant,
+and we interchange directions for the rotated pattern.
+Incomplete pairs along a boundary of radius $s$ cost $O(1/s)$.
+The same derivative estimate makes the error of comparison with
+the continuum integral summable. That integral, on elliptic annuli,
+equals
+\[
+ \int_{r\le\rho_B(z)\le t}j_B(z)^{\mathsf T} B^{-1}j_B(z)\dd z
+   = 2\pi\sqrt{\det B}\,g(B)^2 \log(t/r)=g(B)\log(t/r).
+\]
+Euclidean, elliptic and square annuli differ only in regions of
+bounded radial ratio at either end. Near the source there are
+boundedly many terms. Taking $B=c_- I$, enlarging to a full ball
+and using \eqref{eq:dual} gives the last assertion.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:switch}
+We will switch between the flows for two matrices on an annulus
+of radii $r,2r$. Both continuous fields are radial in direction.
+Their difference in polar coordinates is
+$\phi(\theta)\mathbf e_r/s$, with $\int_0^{2\pi}\phi=0$.
+Let $\Phi(\theta)$ be a bounded periodic primitive of $\phi$.
+Then the difference is
+$\nabla^\perp\Phi=(\partial_2\Phi,-\partial_1\Phi)$.
+Multiplying the primitive by a smooth radial cutoff equal to one
+up to $r$ and zero from $2r$ on gives a divergence-free difference
+of size $O(1/r)$ on the switching annulus, with the original
+difference inside and zero outside. There is no extra source at
+the origin since the angular flux has mean zero. Integrate over
+cell sides again. This gives a unit flow with the desired inner
+and outer prescriptions and $O(1)$ transition cost in any
+environment satisfying \eqref{eq:site}. One may increase the
+transition region by two lattice units to account for the cells.
+
+\subsection{Pairs in a periodic square}
+\begin{lemma}[The local metric]\label{le:metric}
+Suppose $Q_R(z)\subset U$ and the edges meeting this square have
+one paired pattern. Uniformly over the exterior and over $x,y$ in
+the central half of the square,
+\begin{equation}\label{eq:metric}
+ \var(H^U_x-H^U_y)=2g_1\log(1+|x-y|)+O(1).
+\end{equation}
+For the field with zero boundary off $Q_R(z)$, each site of its
+central half has variance $g_1\log R+O(1)$ for $R\ge2$.
+\end{lemma}
+
+\begin{proof}
+For a pole $x$ in the central half, the upper bound for the
+Dirichlet variance follows by the radial flow of
+Lemma~\ref{le:radial}. Here is a matching voltage. For horizontal
+pairing choose a bounded two-periodic $\xi$ on $\Z$ with
+\begin{equation}\label{eq:coord}
+ \xi(k+1)-\xi(k)=h/c_{\{(k,0),(k+1,0)\}}^{\rm p}-1,\qquad
+ \Psi(z')=(z'_1+\xi(z'_1),z'_2),
+\end{equation}
+where $z'=(z'_1,z'_2)$ is a lattice site and $c^{\rm p}$ extends the pattern throughout the plane.
+The indicated difference has mean zero. Interchange the coordinates
+for the vertical pairing. For $B=C_{\rm p}$ choose $t$ a small
+fixed multiple of $R$ so that the following voltage fits in the box,
+for all sufficiently large $R$,
+\begin{equation}\label{eq:volt}
+ f(z')=g_1\left[\log\frac{t}{1\vee\rho_B(\Psi(z')-\Psi(x))}\right]_+ .
+\end{equation}
+Here $[u]_+=u\vee0$, and $\vee,\wedge$ denote maximum and minimum.
+The voltage takes value $g_1\log t$ at the pole. Away from the cutoffs and
+at distance $s$ its horizontal difference is the horizontal
+derivative of the uncorrected logarithm times $h/c^{\rm p}_e$
+up to $O(s^{-2})$. The vertical difference is the unmodified
+vertical derivative up to the same error. Squaring and multiplying
+by the conductance replaces the horizontal coefficient by
+$h^2/c^{\rm p}_e$, whose period average is $h$. The cost of the
+bounded-width cutoff regions is $O(1)$, by counting edges and
+using the logarithmic derivative. The integration from
+Lemma~\ref{le:radial} now gives $\EE(f)=g_1\log t+O(1)$.
+Equation~\eqref{eq:dual} proves the claimed lower bound.
+
+\leavevmode\phantomsection\label{def:length}
+For distinct $x,y$, consider the dipole with a unit source at
+$x$ and a unit sink at $y$. Write $\ell=|x-y|$. Take disjoint squares about
+them of radii a small fixed multiple of $\ell$, both inside the
+given square and separated by at least one unused row or column.
+For large $\ell$ the two independent Dirichlet projections give the
+lower bound in \eqref{eq:metric}. Bounded distances cost a bounded
+error.
+
+For the upper bound restrict $J_B^x-J_B^y$ to internal edges of a
+concentric square of radius $\lfloor 3R/4\rfloor$. In the balls of
+radius $\ell/4$ about either pole the other flow is $O(1/\ell)$.
+The sum of the absolute currents from the nearby pole there is
+$O(\ell)$. Thus the two near contributions together are at most
+$2g_1\log(1+\ell)+O(1)$. In the region within distance $2\ell$
+of a pole and outside both near balls the cost is bounded.
+At distances $s>2\ell$ from both poles the difference is
+$O(\ell/s^2)$ by differentiation, giving bounded cost as well.
+
+The restriction leaves signed fluxes of size $O(1/R)$ per boundary
+edge. Route each side's omitted flux from that side to the uniform
+distribution on the smaller square. For the lower side, first
+spread the amount at each column endpoint uniformly along that
+column. Then in each row spread the resulting amounts uniformly
+along the row. The first currents are $O(1/R)$ and the changes
+needed at each site in a row are $O(1/R^2)$, so the second currents
+are also $O(1/R)$. Treat the other sides by rotation. The uniform
+totals cancel since the total omitted flux is zero. This repairs
+the divergence exactly. The correction costs $O(1)$ including
+its cross term, since the original flow has absolute sum $O(R)$.
+It is supported on internal edges, so \eqref{eq:dual} applies
+regardless of the exterior.
+\end{proof}
+
+\section{An upper bound away from large marks}\label{sec:quiet}
+
+\subsection{A simultaneous estimate}
+\leavevmode\phantomsection\label{def:concentration}
+We record a bound that will also serve for the sharper results.
+Suppose a bounded array $Y_z$, indexed by lattice sites or by
+edges with at most two orientations, is determined at $z$ by
+independent inputs within distance $B/4$ of $z$, for some integer
+$B\ge 10$. Write $\E$ for expectation under the input law.
+If deterministic weights $w_z$ vanish at distances below $s\ge 2$
+from a chosen site $x$ and satisfy
+$|w_z|\le C(1+|z-x|)^{-2}$, then
+\begin{equation}\label{eq:conc}
+  \Q\left(\left|\sum_z w_z(Y_z-\E Y_z)\right|>1\right)
+      \le 2\exp(-c s^2/B^2)
+\end{equation}
+for any finite selection. The constants depend on the bounds
+on weights and variables. For edge arrays one can take $z$ to
+be the initial endpoint and keep orientations separate.
+
+To prove this, separate the indices by orientation and by the two
+residues modulo $B$. Within each class the variables are independent.
+For the centered sum in one class the log moment generating function
+at $t$ is at most $Ct^2$ times the sum of $w_z^2$ in that class.
+Indeed, for each term the log moment generating function and its
+derivative vanish at zero and its second derivative is a tilted
+variance bounded by $Cw_z^2$. H\"older's inequality over at most
+$2B^2$ classes gives for the whole sum the bound
+$CB^2t^2\sum w_z^2\le C'B^2t^2/s^2$. Optimizing the exponential
+bound for both signs proves \eqref{eq:conc}.
+
+We use $s=B(\log N)^2$, with harmless integer rounding. For
+polynomially many choices of poles, annuli and weights at each
+$N$ the failure probabilities remain summable in $N$. We can
+therefore apply the estimate simultaneously even if we subsequently
+choose one of the tested regions after seeing the environment.
+With a nonnegative summable upper bound on an individual term we
+may include or remove a bounded number of lattice layers at the ends
+at bounded total cost.
+
+\subsection{The earlier scales}
+\leavevmode\phantomsection\label{def:old}
+Write $c^{<j}$ for the weights obtained by retaining only marks at
+scales $i<j$ and let $Y^{<j}_e$ indicate coverage of either
+flanking face by one of those marks. Then
+\begin{equation}\label{eq:old}
+ \frac1{c^{<j}_e}
+   \le \frac1{c_0}+\left(\frac1{c_-}-\frac1{c_0}\right)Y^{<j}_e,
+ \qquad \E Y^{<j}_e\le p .
+\end{equation}
+\leavevmode\phantomsection\label{def:range}
+Use $B_j=20(1+R_{j-1}+W)$, interpreting $R_{j_0-1}=0$.
+For use now take $N=N_j$. More generally, for any sequence
+of indices $j=j(N)\to\infty$ with $N\ge N_j/j^2$ we have
+\begin{equation}\label{eq:oldsize}
+       \log\big(B_j(\log N)^2\big)=o(\log N).
+\end{equation}
+Use the worst conductance for distances below $B_j(\log N)^2$
+and apply \eqref{eq:conc} with squared radial currents beyond.
+Lemma~\ref{le:radial} and \eqref{eq:old} show that the cost of
+$J_I^x$ in $c^{<j}$ on any annulus of radii $1\le r<t\le 10N$ is
+at most
+\begin{equation}\label{eq:oldann}
+              \bg\log(t/r)+o(\log N).
+\end{equation}
+This holds almost surely, uniformly for $x$ in a fixed multiple
+of the observation square, with either the full annulus or a subset
+used for the upper bound. For instance one may apply the full-annulus
+bound with integer radii rounded outwards. We only require polynomially
+many choices of $j$ for each $N$. The number satisfying $N_j/j^2\le N$
+is smaller than $N$ for large $N$.
+
+\begin{proposition}[Regions away from a mark]\label{pr:quiet}
+Almost surely along $N=N_j$, throughout $D_N$ on $E_j^0$,
+and throughout $D_N\setminus NL_i$ on $E_j^i$ for $i=1,2$,
+\begin{equation}\label{eq:quietvar}
+            \var(H_x)\le(\bg+o(1))\log N.
+\end{equation}
+The maximum on the stated region is at most $(b+\eps)\log N$
+with probability tending to one for each $\eps>0$.
+\leavevmode\phantomsection\label{def:quietJ}
+If $a_N/\log N\to v>0$ and $J$ is a fixed bounded interval,
+the expected number of sites in the region with $H_x-a_N\in J$
+is at most
+\begin{equation}\label{eq:quietcount}
+    N^{D_{\rm b}(v)+o(1)},\qquad
+        D_{\rm b}(v)=2-v^2/(2\bg).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+The only possible additional scale acts either nowhere or at
+distance at least $\delta N$ from each tested pole, with a fixed
+$\delta>0$ coming from the central-half condition on the location
+of the mark. This includes the taper. The extra cost is bounded
+by $C_\delta$ using Lemma~\ref{le:radial} and \eqref{eq:floor}.
+Apply \eqref{eq:dual} with the radial current and \eqref{eq:oldann}.
+The Gaussian upper tail for one site above height $u>0$ is at most
+$\exp(-u^2/(2\var H_x))$. Summation over the sites gives both
+remaining assertions.
+\end{proof}
+
+\section{Gaussian estimates from the increment metric}\label{sec:gauss}
+
+We give the estimates we need for Gaussian arrays. In particular
+we will not use a limiting law for a maximum or an extremal process.
+
+\leavevmode\phantomsection\label{def:gauss}
+Write $S_m=\{0,\ldots,m-1\}^2$. Consider any centered Gaussian
+array $X=(X_i)$ on $S_m$ with
+\begin{equation}\label{eq:gmetric}
+ \max_i\var X_i\le C\log m,\qquad
+ \var(X_i-X_k)=2g\log(1+|i-k|)+O(1)
+\end{equation}
+for some $g>0$, with a uniform error. \phantomsection\label{def:partition}
+Define
+\[
+ \bar X=m^{-2}\sum_i X_i,\qquad
+ Z_m(t)=\sum_{i\in S_m}\exp(tX_i).
+\]
+
+\begin{lemma}[Logarithmic counts]\label{le:gauss}
+Under \eqref{eq:gmetric}, uniformly in $i$,
+$\var(X_i-\bar X)=g\log m+O(1)$. In probability,
+\begin{equation}\label{eq:gz}
+ \frac{\log Z_m(t)}{\log m}\longrightarrow
+       2+\frac{gt^2}{2}\qquad (0<t<2/\sqrt g),\qquad
+ \frac{\max_i X_i}{\log m}\longrightarrow 2\sqrt g.
+\end{equation}
+For $0<q'<2\sqrt g$ and any $\delta,\eps>0$, with probability
+tending to one,
+\begin{equation}\label{eq:gband}
+ \#\{i:|X_i-q'\log m|<\delta\log m\}
+      \ge m^{2-(q')^2/(2g)-\eps}.
+\end{equation}
+There is also a one-sided version. Suppose $X$ is defined only
+on a subset $S\subset S_m$ with $|S|\ge c m^2$ for a fixed
+$c>0$, the variance upper bound in \eqref{eq:gmetric} holds, and
+\begin{equation}\label{eq:gweak}
+ \var(X_i-X_k)\ \ge\ 2g\log(1+|i-k|)-o(\log m)
+      \quad(i,k\in S)
+\end{equation}
+uniformly. Then $\max_{i\in S}X_i\ge(2\sqrt g-\eps)\log m$
+with probability tending to one for every $\eps>0$.
+\end{lemma}
+
+\begin{proof}
+\emph{Centering and fluctuations.}
+With $D_{ik}=\var(X_i-X_k)$ we have
+\begin{equation}\label{eq:gmean}
+ \var(X_i-\bar X)
+ =m^{-2}\sum_k D_{ik}-(2m^4)^{-1}\sum_{k,l}D_{kl}.
+\end{equation}
+The average of $\log(1+|i-k|)$ in $k$ is $\log m+O(1)$
+uniformly in $i$. Indeed the fraction with $1+|i-k|<2^{-j}m$
+is $O(4^{-j})$. This proves the variance assertion.
+Also $\var\bar X\le\max_i\var X_i$, so that $\bar X/\log m$
+tends to zero in probability. Jensen's inequality applied after
+subtracting $\bar X$ gives
+$\E\log Z_m(t)\le (2+gt^2/2)\log m+O_t(1)$.
+
+\leavevmode\phantomsection\label{def:rotation}
+For later use, if a function $F$ of a standard Gaussian vector
+$G$ has gradient of norm bounded by $L$, then
+\begin{equation}\label{eq:grot}
+ \var F(G)\le\pi^2 L^2/8 .
+\end{equation}
+Indeed take an independent copy $G'$ and integrate the derivative
+along $G_\theta=G\cos\theta+G'\sin\theta$ from zero to $\pi/2$.
+At each angle the tangent is a standard Gaussian independent of
+$G_\theta$. Cauchy--Schwarz in the integral and
+$2\var F(G)=\E(F(G)-F(G'))^2$ prove \eqref{eq:grot}.
+For $\log Z_m(t)$, write $X_i$ as linear functions of $G$.
+The gradient is $t$ times a convex combination of their coefficient
+vectors. Thus $L^2\le t^2\max_i\var X_i$. For the maximum one takes
+$L^2\le\max_i\var X_i$, by taking the limit of
+$t^{-1}\log Z_m(t)$ at fixed $m$. In particular
+\eqref{eq:self} already follows from Lemma~\ref{le:radial}.
+
+\emph{Comparison.}
+\leavevmode\phantomsection\label{def:interpolate}
+For centered independent Gaussian arrays $U,V$ on the same finite
+index set, put $W_\theta=\sqrt\theta\,U+\sqrt{1-\theta}\,V$.
+Let $\pi_i$ be the weights proportional to $\exp(tW_{\theta,i})$,
+normalized to have sum one. Differentiation and Gaussian integration
+by parts give
+\begin{equation}\label{eq:gint}
+ \frac{\dd}{\dd\theta}\E\log\sum_i e^{tW_{\theta,i}}
+  =\frac{t^2}{4}\E\sum_{i,k}\pi_i\pi_k
+       (D^U_{ik}-D^V_{ik}).
+\end{equation}
+Indeed the Hessian of the log sum is
+$t^2(\diag\pi-\pi\pi^{\mathsf T})$, whose row sums vanish.
+Contracting it against half the covariance difference gives the
+right hand side. This computation on $(0,1)$ integrates to the
+endpoints by continuity, also for singular arrays by their linear
+representations.
+
+\emph{Spaced digits.}
+\leavevmode\phantomsection\label{def:digits}
+Fix an even integer $B\ge4$ and let $k=\lfloor\log_B m\rfloor$.
+In the initial square of side $B^k$, use points whose coordinates
+have all $k$ base-$B$ digits in $\{0,2,\ldots,B-2\}$.
+Regard the pairs of digits read from the left as a tree of depth
+$k$ with $(B/2)^2$ children at each step. Points separating with
+$l$ digits still to read, including the first differing digit, have
+distance at least $B^{l-1}$. Give each edge of the tree an
+independent normal increment of variance $g\log B$, and write
+$V_i$ for the sum along the path to leaf $i$. Then
+$D^V_{ik'}\le D^X_{ik'}+O(1+\log B)$ for every pair of leaves.
+Use \eqref{eq:gint} with $U$ the restriction of $X$.
+Discarding points outside the tree can only decrease the original
+sum, so its expected logarithm is at least that for the tree minus
+$O_t(1+\log B)$.
+
+Condition on the first generation. By convexity of the log sum of
+exponentials as a function of the child log partition sums, the
+expected log partition sum of the tree is at least $k$ times the
+one-generation answer. Among the $(B/2)^2$ first increments the
+expected count in $[tg\log B,tg\log B+1]$ is
+$B^{2-gt^2/2+o(1)}$ as $B$ tends to infinity. Below the stated
+critical tilt this diverges. With probability tending to one
+the count is at least half its mean by the binomial variance.
+On that event the log sum is at least
+$(2+gt^2/2-o(1))\log B$. On the complement bound it below by
+$t$ times the first increment, whose expected absolute value is
+$O_t(\sqrt{\log B})$. Let $m$ tend to infinity first and then
+$B$ tend to infinity. This gives the matching lower bound on
+$\E\log Z_m(t)$. Equation~\eqref{eq:grot} gives convergence in
+probability.
+
+\emph{Bands and maxima.}
+\leavevmode\phantomsection\label{def:tiltband}
+Take $t=q'/g$. For any $\delta'>0$ the normalized exponential mass
+on $X_i>(q'+\delta')\log m$ is bounded by
+$m^{-u(q'+\delta')} Z_m(t+u)/Z_m(t)$ for $u>0$.
+Choose $u$ so that $0<t-u<t+u<2/\sqrt g$ and $gu<2\delta'$.
+For $u$ small and fixed the exponent of $m$ in this bound converges
+in probability to $-u\delta'+gu^2/2<0$. The lower tail uses
+$t-u$ and gives the same bound. The points in the remaining band
+contribute at most $m^{t(q'+\delta')}$ each. Choose $\delta'<\delta$
+small enough to obtain \eqref{eq:gband}. Letting $q'$ approach
+$2\sqrt g$ proves the lower bound for the maximum. The matching
+upper bound follows from \eqref{eq:gmean}, the Gaussian union bound
+and the negligible spatial average.
+
+\emph{A positive fraction of the sites.}
+For \eqref{eq:gweak} take $B$ fixed and $k=\lfloor\log_B m\rfloor$.
+A square of side $B^k$ inside $S_m$ contains at least a fraction
+$c/4$ of its sites in $S$. Indeed cover each coordinate interval
+by $\lceil m/B^k\rceil$ intervals of that length. Partition the
+chosen square by prescribing the parity of each digit in each
+coordinate. One class has at least fraction $c/4$ in $S$. This
+class is a full spaced tree with the same separation bound as
+before. The maximizing leaf of the Gaussian tree is almost surely unique
+and uniform by symmetry. Thus the full and retained maxima agree
+with probability at least $c/4$. Both have variance $O(\log m)$ by
+\eqref{eq:grot}. Their expectations differ by $o(\log m)$,
+since a positive fraction of $\log m$ would contradict that
+probability bound along a subsequence.
+
+\leavevmode\phantomsection\label{def:alphaB}
+Let $\alpha_B$ be the expected largest of $(B/2)^2$ independent
+normal variables of variance $g\log B$. Following the largest
+increment at each vertex gives a path of expected value
+$k\alpha_B$. By counting increments near
+$(2\sqrt g-\eps)\log B$ as above, and using the union bound for
+the upper tail, $\alpha_B/\log B\to 2\sqrt g$.
+For any fixed $t>0$, with no critical restriction, apply
+\eqref{eq:gint} on retained leaves. The tree log sum is at least
+$t$ times its retained maximum. The log sum for $X$ is at most
+$2\log m+t\max_S X_i$. Consequently
+\[
+ 2\log m+t\E\max_S X_i\ \ge\
+ t k\alpha_B-O_t(1+\log B)-o_t(\log m).
+\]
+Let $m$ tend to infinity, then $B$ and finally $t$ tend to infinity.
+Equation~\eqref{eq:grot} proves the desired probability statement.
+\end{proof}
+
+\section{Local peaks in a bounded height window}\label{sec:peak}
+
+The following estimate applies to a periodic region in a general
+uniformly elliptic environment satisfying \eqref{eq:site}. It
+requires no stochastic assumption on that environment.
+
+\begin{theorem}[Peak count]\label{th:count}
+Suppose a square of radius $R=N^{A+o(1)}$ contained in $D_N$
+has one paired pattern on all edges meeting it, with $0<A\le1$.
+Let $Q$ denote its central half. For $0<v<2A\sqrt{g_1}$, let
+$a_N=v\log N+o(\log N)$, let $J$ be a fixed bounded interval
+of positive length and let $r_N$ be subpower. Put
+\begin{equation}\label{eq:count}
+ Z_N^{\rm loc}=\#\{x\in Q\cap\mathcal P_N:H_x-a_N\in J\},\qquad
+ D_A(v)=2A-\frac{v^2}{2A g_1}.
+\end{equation}
+Then in field probability
+\begin{equation}\label{eq:countlim}
+ \frac{\log(1+Z_N^{\rm loc})}{\log N}\longrightarrow D_A(v).
+\end{equation}
+The same limit holds for the count over all sites in $Q$.
+Also $\max_{x\in Q}H_x/\log N\to 2A\sqrt{g_1}$ in probability.
+\end{theorem}
+
+\begin{proof}
+\emph{Maximum and upper bound.}
+Lemma~\ref{le:metric} supplies \eqref{eq:gmetric} on $Q$, since
+the global variance is $O(\log N)=O(\log R)$.
+Apply Lemma~\ref{le:gauss} to get the assertion on the maximum.
+For the count subtract the spatial average on $Q$, which is at
+most $\delta\log N$ in magnitude with probability tending to one
+for any $\delta>0$. The centered variance is $g_1\log R+O(1)$.
+For small $\delta>0$ all counted sites then have centered height
+at least $(v-2\delta)\log N$. The Gaussian first moment bound,
+Markov's inequality and finally $\delta\downarrow0$ give the upper
+bound in \eqref{eq:countlim} even for all sites.
+
+\emph{An array of independent Dirichlet pieces.}
+\leavevmode\phantomsection\label{def:fine}
+Take $\tau>0$ small with $\tau<A$. Set $s=\lfloor N^\tau\rfloor$
+and in $Q$ place a square array of boxes $Q_s(x_i)$ with centers
+spaced $4s$ apart. Take the side length of the array to be
+$m=N^{A-\tau+o(1)}$, for example by filling the central half of
+$Q$ with that spacing. Index the boxes by $i\in S_m$.
+By the projection in Section~\ref{sec:flows} write
+\begin{equation}\label{eq:pieces}
+               H=H^0+\sum_{i\in S_m}H^i_{\rm in} .
+\end{equation}
+The summands are independent. Each $H^i_{\rm in}$ is the
+zero-boundary field on the indicated box extended by zero, and
+$H^0$ is the Gaussian remainder.
+
+For $i\ne k$, the squared increment of $H^0$ between centers is the
+original squared increment in mean minus the two Dirichlet variances.
+By Lemma~\ref{le:metric} it is
+\begin{align}
+ \var(H^0_{x_i}-H^0_{x_k})
+ &=2g_1\log(1+4s|i-k|)-2g_1\log s+O(1)\notag\\
+ &=2g_1\log(1+|i-k|)+O(1).\label{eq:coarse}
+\end{align}
+Within the central half of each $Q_s(x_i)$ the variance of
+$H^0_x-H^0_{x_i}$ is $O(1)$, because the two increment estimates
+being subtracted have the same principal term. A union bound over
+at most $N^2$ sites shows that with probability tending to one
+\begin{equation}\label{eq:osc}
+ \max_i\max_{x\in Q_{s/2}(x_i)}
+       |H^0_x-H^0_{x_i}|\le C\sqrt{\log N}
+\end{equation}
+for a fixed sufficiently large $C$.
+
+\emph{An independent shift of each core.}
+\leavevmode\phantomsection\label{def:plateau}
+Let $t=\lfloor s^{1/2}\rfloor$ and set $C_i=Q_t(x_i)$.
+Use the function
+\begin{equation}\label{eq:plateau}
+ \psi_i(x)=
+ \frac{[\log(s/(t\vee|x-x_i|_\infty))]_+}{\log(s/t)} .
+\end{equation}
+It equals one on $C_i$ and vanishes at and beyond radius $s$.
+There are order $k$ edges between consecutive shells at radii $k$
+and $k+1$. Their voltage drop has size comparable to
+$1/(k\log(s/t))$ for $t\le k<s$. Uniform ellipticity gives
+$\EE(\psi_i)\asymp 1/\log s$. Project each inner field along
+$\psi_i$, obtaining
+\begin{equation}\label{eq:shift}
+ H^i_{\rm in}=Y^i+\xi_i\psi_i,\qquad
+ \xi_i\sim\mathcal N(0,\EE(\psi_i)^{-1}).
+\end{equation}
+All $Y^i$, all $\xi_i$ and $H^0$ are mutually independent.
+On the core the shift is constant, so the increments of $Y^i$
+there have exactly the same variances as before.
+
+\emph{Keeping the peak away from the edge.}
+Lemma~\ref{le:gauss} on $C_i$ gives
+$\max_{C_i}Y^i=(2\sqrt{g_1}+\oP(1))\log t$. It applies because
+$\var Y^i_x\le C\log s\le C'\log t$.
+The boundary strip of width $\lceil r_N\rceil+2$ in $C_i$
+has at most $t^{1+o(1)}$ sites. Subtract the core average, use
+the variance $g_1\log t+O(1)$ of each centered variable, and
+take the Gaussian union bound. For every $\eps>0$ the strip
+maximum is at most $(\sqrt{2g_1}+\eps)\log t$ with probability
+tending to one, including the negligible average. These probability
+bounds are uniform in $i$, since there are at most four periodic
+patterns on translated boxes of these sizes. On conditioning on any
+$H^0$ satisfying \eqref{eq:osc}, the addition of
+$H^0_x-H^0_{x_i}$ perturbs the bounds by $O(\sqrt{\log N})$,
+which is $o(\log t)$ at fixed $\tau$. Thus with conditional
+probability tending to one the core maximizer of $H^0+Y^i$ lies
+outside the strip and its value is
+\begin{equation}\label{eq:coreheight}
+          H^0_{x_i}+(\tau\sqrt{g_1}+\oP(1))\log N.
+\end{equation}
+The neighborhood of that maximizer stays in $C_i$. Adding the
+independent $\xi_i$ preserves the maximizer and all comparisons
+in its neighborhood.
+
+\emph{Filling the prescribed height window.}
+\leavevmode\phantomsection\label{def:successful}
+For $\tau$ sufficiently small,
+$0<v-\tau\sqrt{g_1}<2\sqrt{g_1}(A-\tau)$. By \eqref{eq:coarse}
+and Lemma~\ref{le:gauss}, for fixed $\delta,\eps>0$ there are,
+with probability tending to one, at least $N^{F_\tau(v)-\eps}$
+centers satisfying
+\begin{equation}\label{eq:centerband}
+ \begin{aligned}
+  |H^0_{x_i}-(v-\tau\sqrt{g_1})\log N|&<\delta\log N,\\
+ F_\tau(v)&=2(A-\tau)-
+         \frac{(v-\tau\sqrt{g_1})^2}{2g_1(A-\tau)} .
+ \end{aligned}
+\end{equation}
+Here one uses $q'=(v-\tau\sqrt{g_1})/(A-\tau)$ in \eqref{eq:gband},
+with a slightly narrower band to absorb rounding. The variance
+upper bound in the lemma holds since $\log m\asymp\log N$.
+
+Condition on $H^0$ satisfying \eqref{eq:osc} and this count.
+In each selected core the event in \eqref{eq:coreheight}, with
+error at most $\delta\log N$, and an interior maximizer occur
+together with probability at least $1/2$ for large $N$. On this
+event its pre-shift maximum differs from $a_N$ by at most
+$3\delta\log N$. The shift has variance between $c\tau\log N$
+and $C\tau\log N$. Integrating its density over an interval of
+length $|J|$ at the required displacement shows that the
+conditional probability of a successful shift is at least
+\[
+     N^{-C'\delta^2/\tau-o(1)} .
+\]
+A success gives a local maximum of the full field with relative
+height in $J$. The successes are independent given $H^0$, because
+each remaining experiment uses only its own $Y^i,\xi_i$.
+
+The conditional mean count is thus at least
+$\tfrac12 N^{F_\tau(v)-\eps-C'\delta^2/\tau-o(1)}$ and the
+conditional variance is at most the mean. Since $F_\tau(v)\to
+D_A(v)>0$ as $\tau\downarrow0$, choose $\tau$ small first and
+then $\eps,\delta$ small at that fixed $\tau$. The power can be
+made arbitrarily close to $D_A(v)$ from below and strictly positive.
+Chebyshev's inequality gives at least half the mean with probability
+tending to one. This proves the lower bound for local maxima and
+therefore also for all sites.
+\end{proof}
+
+\section{Failure of the proposed limits}\label{sec:failproof}
+
+\begin{proof}[Proof of Theorem~\ref{th:failure}]
+Fix an environment with the almost sure properties in
+Sections~\ref{sec:law} and \ref{sec:quiet}. On the empty subsequence
+$E_j^0$, Proposition~\ref{pr:quiet} bounds the maximum by
+$(b+\eps)\log N$ with high probability. On either single-mark
+subsequence $E_j^i$ the periodic square in $NL_i$ gives a maximum
+at least $(d-\eps)\log N$ with high probability by
+Theorem~\ref{th:count}. Since $d>b$, \eqref{eq:self} implies the
+claimed oscillation.
+
+\emph{Positive speeds and arbitrary scaling when $A=1$.}
+A speed $v>b$ leaves no sites in any fixed bounded height window
+with high probability along the empty subsequence. Multiplying
+by any scalar cannot change that fact. Let $0<v\le b$.
+Since $A=1$ and $\bg<g_1$,
+\begin{equation}\label{eq:strict}
+        D_1(v)>\max(0,D_{\rm b}(v)).
+\end{equation}
+Along $E_j^1$ take a nonnegative continuous test of compact support
+equal to one on $L_1\times[0,1]$. By Theorem~\ref{th:count} its
+integral before dividing by $K_N$ is at least $N^{D_1(v)-\eps}$
+with high probability, both for all sites and for local maxima.
+Tightness after the division requires
+\[
+           \liminf_{j\to\infty:\,E_j^1}
+                 \frac{\log K_{N_j}}{\log N_j}\ge D_1(v).
+\]
+Otherwise a further subsequence violates tightness for some
+$\eps>0$. By \eqref{eq:quietcount} and \eqref{eq:strict} every
+test spatially supported off $L_1$ now has integral tending to
+zero in probability on this subsequence. A common limit must
+be supported on $L_1\times\R$, almost surely. This follows, for
+example, by using a countable exhaustion of the complement by
+compact sets and continuous majorants there. The other single-mark
+subsequence forces support on $L_2\times\R$. These sets are disjoint.
+
+\emph{Polynomial mixing.}
+For general $A$ satisfying \eqref{eq:gap}, positive centering speed
+$v>b$ is still ruled out on the empty subsequence.
+When $A<1$ the difference $D_A(v)-D_{\rm b}(v)$ tends to
+$2A-2<0$ as $v\downarrow0$, so the preceding support argument
+does not cover all positive speeds. For $0<v\le b<d$ the unit-window count on a single-mark subsequence
+diverges in probability by Theorem~\ref{th:count}, precluding
+tightness of $\nu_N$. For \eqref{eq:biscale}, if $g>\bg$ choose
+$\lambda<1$ sufficiently close to one that $2\lambda\sqrt g>b$.
+If $g\le\bg$ then $2\sqrt g<d$ and
+\[
+      \lim_{\lambda\uparrow1}D_A(2\lambda\sqrt g)>0
+       =\lim_{\lambda\uparrow1}2(1-\lambda^2).
+\]
+Thus for some $\lambda<1$ the unnormalized count in a compact
+window exceeds the prescribed $K_N$ by a positive power of $N$
+on a single-mark subsequence with high probability.
+This proves failure for every proposed coefficient.
+The choice of $A$ after \eqref{eq:mixbound} gives the stated rate.
+
+\emph{Testing at infinity.}
+\leavevmode\phantomsection\label{def:vzero}
+Fix $v_0$ strictly between $b$ and $d$. On the subsequence
+$E_j^1$, if $a_N\le v_0\log N$ infinitely often, the peak
+count in $[v_0\log N,v_0\log N+1]$ forces divergence against a
+nonnegative compact test on the enlarged space equal to one on
+$L_1\times[0,+\infty]$. Otherwise the centering is eventually
+above $v_0\log N$ on this subsequence. Proposition~\ref{pr:quiet}
+then leaves no mass in compact tests spatially supported off
+$L_1$, with probability tending to one. As before $E_j^2$ forces
+the incompatible second support constraint.
+
+All almost sure conditions fixed at the start refer only to the
+marks and current estimates. The remaining arguments apply to
+each choice of sequences once this environment is fixed. There
+is no union of exceptional sets over uncountably many centerings.
+\end{proof}
+
+
+\section{Stationary tests for a pole}\label{sec:effective}
+
+We now sharpen the constants. This section applies to any translation
+invariant ergodic uniformly elliptic conductances satisfying
+\eqref{eq:site} and having all square symmetries. The argument also
+works for the inverse of the divergence-form operator without the
+normalization of site sums, with a fixed finite upper bound assumed
+in that case. The ingredients are finite-coordinate trial functions
+and their two-dimensional duals.
+
+\subsection{The two variational problems}
+\leavevmode\phantomsection\label{def:station}
+On the probability space of conductances let $T_i$ translate an
+observable by one step in direction $i$, so that its value after
+$T_i$ is obtained by observing from $e_i$. Let
+$\partial_i=T_i-I$, $\partial_i^*=T_i^{-1}-I$,
+$\partial f=(\partial_1 f,\partial_2 f)$. A bounded cylinder
+function is a bounded measurable function of finitely many
+conductances. Let $\cG$ be the closure of their gradients in
+$L^2(\Q;\R^2)$ and put
+\begin{equation}\label{eq:eff}
+ \mathsf C=\diag\big(c_{\{0,e_1\}},c_{\{0,e_2\}}\big),\qquad
+ u^{\mathsf T} C_* u
+ =\inf_{v\in\cG}\E\big[(u+v)^{\mathsf T}\mathsf C(u+v)\big],
+       \quad u\in\R^2 .
+\end{equation}
+The gradients have mean zero. By orthogonal projection in the
+weighted norm, the minimizer is linear in $u$ and the effective
+matrix $C_*$ is positive definite. The symmetries imply
+\begin{equation}\label{eq:scalar}
+ C_*=\ch I,\qquad \gh=(2\pi\ch)^{-1}.
+\end{equation}
+Indeed rotations and reflections transform the variational problem
+by the corresponding change of $u$. A reversed coordinate edge is
+returned to the positive convention by translating its summand in
+the expectation by one step and reversing the gradient sign.
+
+\leavevmode\phantomsection\label{def:curl}
+The stationary curl of a face function $w$ indexed by the lower
+left corner is
+\begin{equation}\label{eq:curl}
+   \mathcal B w=(-\partial_2^*w,\partial_1^*w).
+\end{equation}
+On actual edges this assigns the difference of the upper and lower
+face values horizontally and of the left and right values vertically.
+Write $\cS$ for the $L^2$ closure of these curls of bounded cylinder
+functions. Then
+\begin{equation}\label{eq:decomp}
+       L^2(\Q;\R^2)=\R^2\oplus\cG\oplus\cS
+\end{equation}
+orthogonally for the unweighted norm. Orthogonality follows from
+commutation of shifts. \phantomsection\label{def:orth}
+A field $v$ orthogonal to the three spaces
+has zero mean and obeys
+$\partial_1^*v_1+\partial_2^*v_2=0$ and
+$-\partial_2v_1+\partial_1v_2=0$ by density of cylinder functions.
+Differentiating the first equation and using the second gives
+$\sum_i\partial_i^*\partial_i v_k=0$ for each component $k$.
+Taking the inner product with $v_k$ shows that every difference
+vanishes. Ergodicity and zero mean give $v=0$.
+
+\leavevmode\phantomsection\label{def:min}
+Let $v_u$ be the minimizer in \eqref{eq:eff}. Then
+$\mathsf C(u+v_u)$ is orthogonal to $\cG$ and has mean $C_*u$,
+the latter by polarization in \eqref{eq:eff}. It belongs to
+$C_*u+\cS$ and is the minimizer for the reciprocal norm there,
+since $u+v_u$ is orthogonal to $\cS$. Replacing $u$ by $C_*^{-1}u$ gives the dual formula
+\begin{equation}\label{eq:dualcell}
+ u^{\mathsf T} C_*^{-1}u
+ =\inf_{v\in\cS}\E\big[(u+v)^{\mathsf T}
+                   \mathsf C^{-1}(u+v)\big].
+\end{equation}
+For the law of Section~\ref{sec:law}, testing both formulas
+with zero fluctuation gives
+\begin{equation}\label{eq:effbounds}
+                 g_0\le\gh\le\bg< A^2 g_1 .
+\end{equation}
+Here $\E\mathsf C=c_0I$ by symmetry and the site sum, and
+$\E\mathsf C^{-1}\le c_0^{-1}[1+(c_0/c_- -1)p]I$ by coverage.
+
+\subsection{Bounded local corrections}
+\leavevmode\phantomsection\label{def:approx}
+For a fixed $\eta>0$, choose bounded cylinder functions
+$\chi_1,\chi_2$ and $\gamma_1,\gamma_2$ so that the matrices
+with columns
+\begin{equation}\label{eq:approx}
+        A_i=e_i+\partial\chi_i,\qquad B_i=e_i+\mathcal B\gamma_i
+\end{equation}
+obey, writing these matrices as $\mathsf A,\mathsf B$,
+\begin{equation}\label{eq:localcost}
+ \begin{aligned}
+   \mathsf V&=\mathsf A^{\mathsf T}\mathsf C\mathsf A,&
+   \E\mathsf V&\le(\ch+\eta) I,\\
+   \mathsf U&=\mathsf B^{\mathsf T}\mathsf C^{-1}\mathsf B,&
+   \E\mathsf U&\le(\ch^{-1}+\eta) I .
+ \end{aligned}
+\end{equation}
+Approximate each minimizing vector in the two weighted norms.
+By the orthogonality conditions, the excess quadratic form in
+either problem is the Gram matrix of the approximation errors.
+This gives the matrix inequalities. \phantomsection\label{def:translate}
+Denote translation to site $z$
+by $T_z$.
+
+\begin{lemma}[Corrected logarithmic tests]\label{le:trials}
+Fix the trials above. With $r\ge 4$ there is a voltage $f$
+supported on $Q_r(x)$ with $f(x)=\gh\log r+O(1)$ and
+\begin{equation}\label{eq:trialV}
+ \EE(f)=\sum_{2\le |z-x|\le r}
+   v(z-x)^{\mathsf T}(T_z\mathsf V)v(z-x)+O(1),
+ \qquad v(y)=-\gh y/|y|^2 .
+\end{equation}
+There is a flow of divergence $\delta_x$ on the whole lattice
+whose energy on the edges starting at $z$ with $|z-x|\le r$
+equals
+\begin{equation}\label{eq:trialU}
+ \sum_{2\le |z-x|\le r}
+   j_I(z-x)^{\mathsf T}(T_z\mathsf U)j_I(z-x)+O(1).
+\end{equation}
+The edge currents are bounded by $C/(1+|z-x|)$. All error
+constants may depend on the fixed trials and ellipticity bounds.
+\end{lemma}
+
+\begin{proof}
+Start with $\gh[\log(r/(1\vee |z-x|))]_+$ and add
+$\sum_i(T_z\chi_i)v_i(z-x)$ in $2\le |z-x|\le r$ only.
+Away from the cutoff layers the vector of forward differences is
+$(T_z\mathsf A)v(z-x)+O(|z-x|^{-2})$, by boundedness of the
+functions and the derivative bound. This gives \eqref{eq:trialV}
+by summing the squared errors and cross terms, including the outer
+layer of $O(r)$ edges with drop $O(1/r)$.
+For the flow add to $J_I^x$ the lattice curl of the face values
+$\sum_i(T_z\gamma_i)j_{I,i}(z-x)$, set to zero near $x$.
+This preserves divergence and changes the leading vector on the
+two outgoing edges to $(T_z\mathsf B)j_I(z-x)$ with the same
+order of error. The proof of \eqref{eq:trialU} is identical.
+\end{proof}
+
+For the two sums the contributions with $\mathsf V,\mathsf U$
+replaced by their expectations are bounded respectively by
+\begin{equation}\label{eq:means}
+ (\gh+2\pi\eta\gh^2)\log r+O(1),\qquad
+ (\gh+\eta/(2\pi))\log r+O(1) .
+\end{equation}
+These follow by integrating $|v|^2$ and $|j_I|^2$ as in
+Lemma~\ref{le:radial}. The entries of both local cost matrices
+are bounded cylinder functions. For each fixed pair of trials we
+may apply the same deterministic constructions to any translate
+or to truncated input conductances. The bounds on individual
+edge terms remain uniform for that pair of trials.
+
+\section{A general lower bound and a mixing criterion}\label{sec:positive}
+
+\leavevmode\phantomsection\label{def:worst}
+Throughout this section the law is stationary, ergodic, uniformly
+elliptic and invariant under the symmetries of the square, as in
+Section~\ref{sec:effective}. The same arguments apply to bounded
+positive divergence-form conductances with arbitrary site sums,
+with the field then defined by the inverse of the Dirichlet
+energy matrix. Use $c_-$ for a lower ellipticity bound and
+$g_{\rm w}=1/(2\pi c_-)$.
+
+\begin{theorem}[A sufficient rate for a single speed]\label{th:positive}
+Almost surely
+\begin{equation}\label{eq:universal}
+                  \liminf_{N\to\infty}s_N\ge 2\sqrt{\gh}.
+\end{equation}
+If \eqref{eq:mix} holds with exponent $\beta>0$, then almost surely
+\begin{equation}\label{eq:positive}
+ \limsup_{N\to\infty}s_N\ \le\
+ \max_{0\le t\le 2/(2+\beta)}
+  2\sqrt{(1-\beta t/2)\big(\gh+(g_{\rm w}-\gh)t\big)} .
+\end{equation}
+In particular a single speed $2\sqrt{\gh}$ holds if
+$\beta\ge 2(g_{\rm w}/\gh-1)$. For conductances satisfying
+\eqref{eq:site}, the stronger hypothesis
+$\beta\ge 2(c_0/c_--1)$ suffices without knowing $\ch$.
+\end{theorem}
+
+The power in \eqref{eq:mix} has a fixed meaning here, including
+the allowed growth of the sets. This theorem is about the leading
+speed. It makes no assertion about tightness after a logarithmic
+and double-logarithmic centering.
+
+\subsection{A pole chosen before seeing the medium}
+\leavevmode\phantomsection\label{def:ergaver}
+We give an elementary justification of the spatial ergodic
+averages used here. For a bounded random variable $Y$ and a
+measure-preserving shift $T$ the upper and lower limits of the
+forward averages are invariant. For any bounded $f$ let $h_n$ be
+the maximum of zero and the first $n$ forward partial sums starting
+at $f$. On $\{h_n>0\}$ we have $h_n=f+T h_{n-1}$, with $h_0=0$.
+Writing $\one$ for an indicator and using $h_n\ge h_{n-1}$, integration gives
+$\E[f\one_{\{h_n>0\}}]\ge0$. Take $f=Y-\overline Y+\eps$,
+where $\overline Y$ is the upper limit of the averages of $Y$.
+The sets increase to full probability, so $\E\overline Y\le\E Y$.
+Applying this to $-Y$ proves equality of upper and lower limits
+almost surely. The limit is the orthogonal projection on the
+shift-invariant functions, by testing against bounded invariant
+functions. This argument works also for the inverse shift.
+
+For commuting shifts, first average in one coordinate. The
+supremum of the absolute errors over lengths at least $k$ is a
+bounded random variable decreasing to zero almost surely. Apply
+the second-coordinate averaging result to this supremum, for
+each $k$, then let $k$ tend to infinity. Its projected averages
+decrease to zero by their expectations. The two invariant
+projections commute, since each invariant subspace reduces the
+other shift. Their product projects onto the constants by
+ergodicity. Thus averages over rectangles from the origin in any
+of the four quadrants converge to the mean as both lengths grow.
+Taking differences of rectangles gives the corresponding
+Riemann-sum statement for a fixed annulus enlarged by a factor
+tending to infinity, with any bounded Riemann integrable weight
+on the rescaled annulus. To justify the last assertion, approximate
+from above and below by rectangular step functions and use the
+uniform bound on the observable.
+
+The fixed-pole asymptotic is known for balls. At a fixed center,
+comparison with balls of radii within constant factors gives the
+same limit for squares. We include a variational proof to identify
+the coefficient in our convention and to use the same trials for
+the estimates over many poles.
+\begin{proposition}[Fixed pole, cf.\ Andres, Deuschel and Slowik~{\cite[Theorem~1.3(i)]{ads}}]\label{pr:fixed}
+Almost surely at each fixed $x$,
+\begin{equation}\label{eq:fixed}
+        \frac{G_{Q_r(x)}(x,x)}{\log r}\longrightarrow\gh .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Fix $\eta$ and use the trials from Lemma~\ref{le:trials}. On
+each dyadic annulus $2^k\le |z-x|<2^{k+1}$ the difference between
+either cost sum and its mean tends to zero almost surely by the
+spatial averages. The weights are homogeneous of degree $-2$
+and bounded after rescaling to the unit annulus. Summing over
+$k$ gives $o(\log r)$ with a bounded cost for a final partial
+annulus. Use \eqref{eq:means} and \eqref{eq:dual}, enlarging the
+radius by a fixed factor for the upper bound. The voltage yields
+a lower bound $(\gh-2\pi\eta\gh^2)\log r+o(\log r)$, and the
+flow an upper bound $(\gh+\eta/(2\pi))\log r+o(\log r)$.
+Take a countable sequence $\eta\downarrow0$ and a countable
+intersection over the poles.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:universal}]
+\leavevmode\phantomsection\label{def:rzero}
+For each small $\eta>0$ choose a fixed $r_0$ so that with
+probability at least $3/4$ the lower bound
+$G_{Q_r(0)}(0,0)\ge(\gh-\eta)\log r$ holds for all integers
+$r\ge r_0$, by Proposition~\ref{pr:fixed}. A positive fraction
+of sites in the central half of $D_N$ have this property at their
+own location, eventually almost surely, by the same spatial
+average argument for its indicator. For two such sites $x,y$
+project onto disjoint boxes of radius
+$\lfloor |x-y|/20\rfloor$ about them. The boxes are contained
+in $D_N$ and separated when the distance is sufficiently large.
+The variance of $H_x-H_y$ is at least
+\[
+          2(\gh-\eta)\log(1+|x-y|)-C(r_0)
+\]
+with a suitable constant also for small distances. Apply the
+positive-fraction statement of Lemma~\ref{le:gauss}, then
+\eqref{eq:self} and $\eta\downarrow0$.
+\end{proof}
+
+\subsection{Rare failure of local averages}
+\begin{lemma}\label{le:rate}
+Suppose \eqref{eq:mix} holds. For a bounded cylinder observable
+$Y$ and any $\delta>0$ the probability that its average over a
+square of side $l$ differs from $\E Y$ by more than $\delta$ is
+$O_{Y,\delta}(l^{-\beta})$ uniformly in the location.
+The same bound holds for a sum
+$l^{-2}\sum_z f((z-x)/l)(T_zY-\E Y)$ with any fixed bounded
+compactly supported Riemann integrable $f$, at a lattice pole $x$.
+\end{lemma}
+
+\begin{proof}
+\leavevmode\phantomsection\label{def:block}
+Center $Y$ and let $|Y|\le M$. By \eqref{eq:mix} the absolute
+covariance of observations at distance $s$ is $O_Y((1+s)^{-\beta})$.
+Indeed integrate the event bound over pairs of level sets and
+absorb small distances into the constant. Summation gives a
+variance bound $O(l^{-\min(2,\beta)}\log(2+l))$ for the average,
+so the claimed probability bound holds first with some positive
+power $\alpha$ in place of $\beta$, for every fixed tolerance.
+
+\leavevmode\phantomsection\label{def:subdivide}
+If it holds with $\alpha$, subdivide the square into $k^2$ squares
+of side $\lfloor l/k\rfloor$, omitting a strip of total area
+$O(kl)$. For fixed $k$ and large $l$, deviation above $\delta$
+in magnitude forces at least $\delta k^2/(4M)$ subsquares to
+deviate by more than $\delta/2$. We may assume $0<\delta<M$.
+Choose $k$ so large that two of them must have indices at maximum
+distance at least six. The input edge sets of that pair, including
+the fixed cylinder range, have diameters at most their separation.
+Thus the joint probability is
+$O_{k,\delta,Y}(l^{-2\alpha}+l^{-\beta})$ by \eqref{eq:mix}.
+There are only $k^4$ ordered pairs. This improves the power to
+$\min(2\alpha,\beta)$. A fixed number of repetitions suffices.
+For the weighted assertion, approximate the weight by a fixed
+finite grid of square step functions with sufficiently small
+upper minus lower integral. The boundedness of $Y$ controls the
+error deterministically for large $l$. Rounding the scaled cells
+to squares changes only $O_f(l)$ terms for this fixed grid.
+\end{proof}
+
+\subsection{Cost at the exceptional sites}
+\leavevmode\phantomsection\label{def:bad}
+Fix $\eta>0$ and a stream trial from \eqref{eq:localcost}.
+On $l\le |z-x|<2l$ call the annulus bad if the main sum in
+\eqref{eq:trialU} exceeds its mean by more than $\eta$.
+Here $l$ ranges over powers of two. By Lemma~\ref{le:rate} this
+event has probability $O_\eta(l^{-\beta})$, since the weights
+are rescaled bounded functions on a fixed annulus and the trial
+is local. Let $L(x)$ be the largest bad length, or one if there
+is none. For a fixed pole $\Q(L(x)\ge l)\le C_\eta l^{-\beta}$.
+
+For every pole and every $N$ we have the deterministic bound
+\begin{equation}\label{eq:badvar}
+ \var(H_x)\le g_{\rm w}\log(L(x)\wedge N)
+      +(\gh+C\eta)\log\frac{N}{L(x)\wedge N}+C_\eta .
+\end{equation}
+To see this use $J_I^x$ out to distance $2L(x)$ and switch on
+the bounded stream correction from Lemma~\ref{le:trials} beyond
+$4L(x)$. Multiply the correcting face function by a cutoff between
+these radii before taking its curl. The flow on the transition
+annulus is $O_\eta(1/L(x))$ and has bounded cost. On all further
+annuli the mean cost is at most
+$(\gh+\eta/(2\pi))\log 2+O_\eta(1/l)$ and the excess is at most
+$\eta$. The sum of discretization errors is bounded as in the lemma.
+Use full annuli up to a constant multiple of $N$, or only the
+uncorrected flow if $L(x)$ is comparable with $N$ or larger.
+This proves \eqref{eq:badvar}.
+
+A count of sites alone controls the range $0\le t\le1$ in
+\eqref{eq:positive}. To obtain the shorter range in that formula
+we also bound the largest possible bad scale. For $l$ large,
+if an annulus is bad at $x$ then the translated sum exceeds
+its own mean by $\eta/2$ at every pole within $\delta l$ of $x$,
+for sufficiently small $\delta=\delta(\eta)>0$. In fact the arrays
+$T_z\mathsf U$ stay fixed when changing the pole. The difference
+of the weights has absolute sum $O_\eta(\delta+l^{-1})$ by the
+derivative bound and the number of sites in the two changed
+boundary strips. Hence a grid of $O_\eta((1+N/l)^2)$ poles
+suffices at each length $l$ to detect a failure anywhere in $D_N$.
+For $t>2/(2+\beta)$ the chance of a failure at some $l\ge N^t$
+is bounded by
+\[
+           C_\eta\big(N^{2-(2+\beta)t}+N^{-\beta t}\big)
+\]
+by summing over the dyadic lengths. This is summable over dyadic
+$N$.
+
+\begin{proof}[Proof of \eqref{eq:positive}]
+For each fixed $t>0$, the expected number of poles in $D_N$
+with $L(x)\ge N^t$ is at most $C_\eta N^{2-\beta t}$. By Markov's
+inequality, almost surely for large dyadic $N$ the number is at
+most $N^{2-\beta t+\eps}$ for each fixed $\eps>0$. Use these
+bounds on a finite grid of $t$ of spacing $\delta$, starting with
+the trivial bound at zero. By the preceding grid argument no
+site needs $t>2/(2+\beta)+\delta$, eventually almost surely.
+In the class $N^t\le L(x)<N^{t+\delta}$, \eqref{eq:badvar} gives
+\[
+ \var(H_x)\le
+    \big[\gh+(g_{\rm w}-\gh)(t+\delta)+C\eta\big]\log N+C_\eta .
+\]
+The Gaussian union bound over the classes yields the right side
+of \eqref{eq:positive} after sending $\eps,\eta,\delta$ to zero
+through countable sequences and using \eqref{eq:self}.
+To pass to every $N$, note that $m_N$ is nondecreasing by the
+independent Dirichlet projection and Jensen's inequality for the
+maximum. The logarithms of successive dyadic sizes have ratio
+tending to one. Finally the product under the radical in
+\eqref{eq:positive} is concave with derivative at zero
+$g_{\rm w}-\gh-\beta\gh/2$. This gives the sufficient rate.
+For \eqref{eq:site}, $\ch\le c_0$ by the constant trial in
+\eqref{eq:eff}.
+\end{proof}
+
+\section{The sharp bound for the energy model}\label{sec:sharp}
+
+We determine the optimal upper speed with the lower ellipticity
+bound and effective conductivity held fixed. Here we use the
+divergence-form convention of Theorem~\ref{th:main}. In this
+convention the matrix to be inverted has diagonal
+$\sum_{y\sim x}c_{\{x,y\}}$ and off-diagonal entries
+$-c_{\{x,y\}}$ for adjacent interior vertices. The inequalities
+from \eqref{eq:dual} onward apply without change since the
+energy is still \eqref{eq:energy}.
+
+\leavevmode\phantomsection\label{def:twoscale}
+Fix $\beta>0$ and put $A=2/(2+\beta)$. For $0\le t\le A$
+define two count exponents and two variance coefficients
+\begin{equation}\label{eq:blockvars}
+ \begin{aligned}
+   e_{\rm c}(t)&=2-(2+\beta)t,&
+   e_{\rm f}(t)&=2t,\\
+   v_{\rm c}(t)&=\gh(1-t),&
+   v_{\rm f}(t)&=g_{\rm w}t.
+ \end{aligned}
+\end{equation}
+We omit the argument $t$ when it is fixed. Think of regions of
+diameter $N^t$. Their number at the exceptional scale is at most
+$N^{e_{\rm c}+o(1)}$, each with $N^{e_{\rm f}+o(1)}$ sites.
+Define
+\begin{equation}\label{eq:phi}
+ \Phi_\beta(t)=
+ \max_{0\le p'\le e_{\rm c}}\left\{
+      \sqrt{2p'v_{\rm c}}+
+      \sqrt{2(e_{\rm c}+e_{\rm f}-p')v_{\rm f}}
+                                  \right\},\qquad
+ S_\beta=\max_{0\le t\le A}\Phi_\beta(t).
+\end{equation}
+
+The two costs in \eqref{eq:phi} play the roles of scale costs
+in the maximum problem of Arguin and Ouimet~\cite[Theorem~1.2]{ao}.
+Here the bound on the number of exceptional regions comes from
+mixing, and the assertion includes attainment by a stationary law.
+\begin{theorem}[Optimal upper speed]\label{th:sharp}
+Under the hypotheses of Theorem~\ref{th:main}, almost surely
+$\limsup_N s_N\le S_\beta$. For every fixed
+$0<c_-<\ch<c_+<\infty$ and $\beta>0$, there is a law with those
+bounds and effective conductivity, satisfying \eqref{eq:mix}, for
+which almost surely the set of subsequential limits is
+\begin{equation}\label{eq:fullsharp}
+                    [\,2\sqrt{\gh},\, S_\beta\,].
+\end{equation}
+\end{theorem}
+
+\leavevmode\phantomsection\label{def:phiopt}
+When $0<t<A$ the unconstrained optimal allocation to the first
+term of \eqref{eq:phi} is
+\begin{equation}\label{eq:phiopt}
+    p_0=\frac{(e_{\rm c}+e_{\rm f})v_{\rm c}}
+                   {v_{\rm c}+v_{\rm f}} .
+\end{equation}
+Thus the maximum is at $\min(p_0,e_{\rm c})$. In particular
+$\Phi_\beta(t)$ is continuous up to both endpoints. It can also
+be written
+\begin{equation}\label{eq:dualphi}
+ \Phi_\beta(t)=\inf_{0<\lambda\le\mu}
+  \left(\frac{e_{\rm c}}\lambda+\frac{\lambda v_{\rm c}}2+
+        \frac{e_{\rm f}}\mu+\frac{\mu v_{\rm f}}2\right).
+\end{equation}
+Indeed if $p_0\ge e_{\rm c}$ the two separate minimizers
+$\sqrt{2e_{\rm c}/v_{\rm c}}$ and
+$\sqrt{2e_{\rm f}/v_{\rm f}}$ are ordered. Otherwise the constrained
+minimum has equal tilts, giving
+$\sqrt{2(e_{\rm c}+e_{\rm f})(v_{\rm c}+v_{\rm f})}$.
+At $t=0$ or $A$ take limits or minimize directly.
+
+\subsection{Upper bound using groups of poles}
+The grid argument after \eqref{eq:badvar} gives more than a
+cutoff. For dyadic $N$ and $l\le N$, poles with $L(x)=l$ are
+covered by a collection of squares of diameter $O_\eta(l)$
+whose expected number is at most
+\begin{equation}\label{eq:badgroups}
+                  C_\eta\, N^2 l^{-(2+\beta)} .
+\end{equation}
+Use the grid poles at tolerance $\eta/2$ and include the cells
+of those with excessive annulus cost. For bounded $l$, including
+the default $l=1$, one can cover deterministically by the whole
+grid. By Markov's inequality, almost surely for all large dyadic
+$N$ and all dyadic $l\le N$ the number is at most
+$N^{2+\eps}l^{-(2+\beta)}$ for any fixed $\eps>0$.
+Indeed the probabilities are summable even after a factor $O(\log N)$.
+Lengths larger than $N$ are eventually absent by the same
+large-scale estimate as in Section~\ref{sec:positive}. Assign each
+pole to one covering group for its length. Empty groups may be
+removed.
+
+Fix a nonempty length class and put $t=\log l/\log N$. Then
+$t\le (2+\eps)/(2+\beta)$. The number of groups is at most
+$N^{e_{\rm c}+\eps}$ and each has at most $C_\eta N^{e_{\rm f}}$
+sites. These expressions in \eqref{eq:blockvars} extend linearly
+to this slightly larger range of $t$. For two sites in a group
+we have
+\begin{equation}\label{eq:pairmax}
+ \var(H_x-H_y)\le 2 g_{\rm w}\log l+C_\eta .
+\end{equation}
+Indeed, apply the two-pole argument in the proof of
+Lemma~\ref{le:metric} with $B=c_-I$. In the full constant
+network of weight $c_-$ the near and far estimates there give
+cost at most $2g_{\rm w}\log(1+|x-y|)+O(1)$.
+Restrict the flow to edges meeting $D_N$ and use $c_e\ge c_-$.
+The cost can only decrease.
+For sites in different groups the covariance is nonnegative, so
+the sum of the two variance bounds in \eqref{eq:badvar} suffices.
+Nonnegativity follows, for example, by the discrete maximum
+principle for the voltage of a positive pole.
+
+\leavevmode\phantomsection\label{def:twonormal}
+Compare to a vector of the form
+\begin{equation}\label{eq:twonormal}
+                      U_i+V_{ik}
+\end{equation}
+with $i$ indexing groups and $k$ the sites in one group. All
+$U_i,V_{ik}$ are independent centered normal variables with
+respective variances
+$v_{\rm c}\log N$ and
+$(v_{\rm f}+C\eta)\log N+C_\eta'$.
+Choose constants large enough that every pair variance dominates
+that of the original field in this class, by \eqref{eq:pairmax}
+and \eqref{eq:badvar}. Equation~\eqref{eq:gint}, dividing the log
+sum by its tilt and sending the tilt to infinity at fixed $N$,
+shows that the expected maximum of \eqref{eq:twonormal} is at
+least that of the class.
+
+If there are $n$ groups with at most $m$ sites each, for any
+$0<\lambda\le\mu$,
+\begin{equation}\label{eq:tilts}
+ \E\max_{i,k}(U_i+V_{ik})
+ \le \frac{\log n}{\lambda}+\frac{\lambda}2\var U_i
+         +\frac{\log m}{\mu}+\frac{\mu}2\var V_{ik}.
+\end{equation}
+To see this, exponentiate with tilt $\lambda$, bound the maximum
+over $i$ by a sum and use
+$\exp(\lambda\max_k V_{ik})\le
+  (\sum_k\exp(\mu V_{ik}))^{\lambda/\mu}$.
+Independence, concavity of that power and Jensen's inequality
+give \eqref{eq:tilts}.
+
+We may pass from the largest of the class expectations to the
+expected maximum over their union with error $o(\log N)$.
+For completeness the rotation proof of \eqref{eq:grot} gives
+\begin{equation}\label{eq:gexp}
+ \E\exp(t(F-\E F))\le \exp(\pi^2t^2L^2/8)
+\end{equation}
+for a function of a standard Gaussian with gradient norm at most
+$L$. Replace $\E F$ by an independent copy inside the exponential
+using Jensen's inequality. Write the difference as a signed
+integral of the derivative over a quarter circle. By Jensen in
+the uniform angular measure, bound by the average exponential of
+$\pi/2$ times the signed derivative. Conditional on position the
+derivative is normal of variance at most $L^2$, proving the claim.
+It holds for maxima by smooth approximation. With $O(\log N)$
+classes and $L^2=O(\log N)$, the exponential sum bound gives error
+$O(\sqrt{\log N\log\log N})$.
+
+Divide \eqref{eq:tilts} by $\log N$ and take limits. Explicitly,
+choose $\eps,\eta\downarrow0$ through a countable set, take
+successive limit superiors in $N$, and select a convergent
+subsequence of the maximizing length exponents. Its limit belongs
+to $[0,A]$. For any fixed ordered pair of positive tilts the
+resulting bound is the expression in \eqref{eq:dualphi} at that
+limit. Taking the infimum proves $\limsup s_N\le S_\beta$ along
+dyadic sizes. Monotonicity of $m_N$ extends the bound to all
+sizes as before.
+
+\section{An environment attaining the bound}\label{sec:attain}
+
+\subsection{Tuning the effective conductivity}
+\leavevmode\phantomsection\label{def:scalar}
+Fix the parameters of Theorem~\ref{th:sharp}. Retain only the
+Bernoulli marks of Section~\ref{sec:law}, with $A=2/(2+\beta)$.
+Use the following scalar conductances in this section only.
+An edge with either adjacent face covered has conductance $c_-$,
+and every remaining edge has conductance $c_{\rm h}$ for a constant
+$\ch\le c_{\rm h}\le c_+$. These weights satisfy the box mixing
+bound by \eqref{eq:mixbound}, and the law is ergodic with square
+symmetry. There is no site normalization. The weights can only
+decrease on adding a new scale.
+
+For $c_{\rm h}=\ch$ the effective coefficient is at most $\ch$ by
+the constant gradient trial. For $c_{\rm h}=c_+$ it is at least
+\[
+  \left(c_+^{-1}+(c_-^{-1}-c_+^{-1})p\right)^{-1}>\ch
+\]
+if $j_0$ is sufficiently large, by the constant current trial.
+Vary $c_{\rm h}$ on the same input space. The effective coefficient
+is continuous by uniform comparison of energies. Here the covered
+edges are exactly those with weight $c_-$, so the same gradient
+space works throughout. The desired law follows by interpolation.
+
+\subsection{Sizes without a large mark}
+Along $N=N_j$ on the empty events of Section~\ref{sec:law}, the
+conductances near $D_N$ coincide with the truncated ones $c^{<j}$,
+almost surely for all large $j$ of that subsequence. We record
+more explicitly the uniform use of the trials on this truncated
+medium. If $n$ has $\log n\asymp\log N_j$, the bound
+$\log(B_j(\log n)^2)=o(\log n)$ holds. For any fixed trial
+\eqref{eq:localcost} calculated in the truncated weights, its
+mean cost matrix tends to the original mean matrix. This follows
+because the weights agree on any fixed finite set eventually
+almost surely, and the trials are bounded. The local range in
+the independent inputs is $O(B_j)$ for large $j$. Applying
+\eqref{eq:conc} beyond $C B_j(\log n)^2$, and using boundedness
+at shorter distances, gives the following uniform statement.
+\leavevmode\phantomsection\label{def:trunc}
+For poles in $D_n$ and all integer radii $2\le r_1<r_2\le 10n$,
+the main sums in \eqref{eq:trialV} and \eqref{eq:trialU} over
+$r_1\le |z-x|<r_2$ satisfy
+\begin{equation}\label{eq:trunc}
+ \text{each main sum in }c^{<j}\ \le\
+     (\gh+C\eta)\log(r_2/r_1)+o(\log n).
+\end{equation}
+Here $\eta$ and the trials are fixed before the limit. Almost
+sure uniformity holds along each specified sequence $n=n(j)$ by
+summability, since there are only polynomially many choices at
+each size. We may use a countable set of trials and sequences.
+The flow trial on the empty subsequence now gives
+$\var H_x\le(\gh+o(1))\log N$ uniformly, on letting $\eta\downarrow0$.
+Hence the lower endpoint of \eqref{eq:fullsharp} is attained
+by \eqref{eq:universal} and the union bound.
+
+\subsection{Many separated low-conductance squares}
+\leavevmode\phantomsection\label{def:nrho}
+Fix a rational $0<t<A$, and put
+\begin{equation}\label{eq:nrho}
+ n=\left\lfloor N_j^{A/t}\right\rfloor,\qquad
+ u=t/A,\qquad R=R_j=n^{t+o(1)},\qquad
+ D'=\left\lceil N_j(\log n)^2\right\rceil=n^{u+o(1)}.
+\end{equation}
+Here $t<u<1$. In a central square of side $n/3$ put an array
+of disjoint squares of side $D'$ with center spacing $3D'$,
+using a square grid of order $n/D'$ per coordinate. Each square
+contains a scale-$j$ mark except on an event of probability
+at most $\exp(-c(\log n)^4)$ per square. Almost surely all
+these squares contain a mark for all large $j$. Choose one in each.
+In a square of radius $\lfloor R/2\rfloor$ around it the entire
+conductance pattern is constant $c_-$. All such squares are
+disjoint. Additional marks do not affect this statement.
+
+We use points in the central half of each chosen periodic square.
+For points $x,y$ in the same one,
+\begin{equation}\label{eq:intracluster}
+ \var(H_x-H_y)\ge 2g_{\rm w}\log(1+|x-y|)-C.
+\end{equation}
+This follows by two disjoint Dirichlet boxes and the constant
+isotropic test voltage as in Lemma~\ref{le:metric}. For points
+in distinct ones, uniformly over the choices,
+\begin{equation}\label{eq:intercluster}
+ \var(H_x-H_y)\ge 2g_{\rm w}\log R
+      +2\gh\log(|x-y|/R)-o(\log n).
+\end{equation}
+To verify this let $r=\lfloor |x-y|/20\rfloor$. For each pole
+combine the optimal-order constant voltage inside radius $R/10$
+with the corrected logarithm of Lemma~\ref{le:trials} between
+$2R$ and $r$. More precisely, use the sum of the homogeneous
+test supported at the inner radius and an outer trial equal to
+$\gh\log(r/(2R))$ throughout the inner region of radius $2R$,
+logarithmic out to $r$ and corrected by the truncated-medium
+cylinder functions only in that annulus. The two gradients have
+disjoint supports. The cutoff layers cost $O_\eta(1)$ as in
+Lemma~\ref{le:trials}. The outer energy in the actual environment
+is bounded by that in $c^{<j}$ by monotonicity. Now
+\eqref{eq:trunc} and the dual principle give \eqref{eq:intercluster},
+using the two voltages with opposite signs in disjoint boxes and
+letting $\eta\downarrow0$. The scale separation $D'/R\to\infty$
+ensures that the two outer annuli exist, and the centers are
+well inside $D_n$.
+
+\subsection{A comparison tree with an intervening unbranched level}
+\leavevmode\phantomsection\label{def:tree2}
+Fix a positive integer $k$. In the grid of chosen cells select a
+spaced digit tree of depth $k$ as in Section~\ref{sec:gauss}, with
+the largest even base $B_{\rm c}$ whose $k$th power fits in the
+side length of the grid. Inside the central half of each selected
+low-conductance square select a further such tree of depth $k$
+with a common even base $B_{\rm f}$ chosen in the same way.
+In particular
+\[
+    \frac{\log B_{\rm c}}{\log n}\longrightarrow\frac{1-u}k,
+            \qquad
+    \frac{\log B_{\rm f}}{\log n}\longrightarrow\frac{t}k.
+\]
+To each path assign independent centered normal increments on tree
+edges, shared exactly up to the branching of the paths. The first
+$k$ levels have variance $\gh\log B_{\rm c}$ per edge. Then give
+each surviving cell one independent increment of variance
+$\gh(u-t)\log n$, shared by all its final leaves. The final $k$
+levels have variance $g_{\rm w}\log B_{\rm f}$ per edge.
+Let $Y_x$ denote the resulting leaf sums.
+
+The digit separation and \eqref{eq:intracluster}--\eqref{eq:intercluster}
+imply
+\begin{equation}\label{eq:treecomp}
+ \var(Y_x-Y_y)\le
+ \var(H_x-H_y)+\frac{C}{k}\log n+o_k(\log n).
+\end{equation}
+For a split with $l$ remaining coarse digits, including the
+splitting one, the distance is at least
+$cD' B_{\rm c}^{l-1}$, since the marked centers can move only
+within their search cells. The intervening increment accounts for
+the full logarithmic length $\log(D'/R)=(u-t)\log n+o(\log n)$
+in \eqref{eq:intercluster}. At most one coarse digit is lost.
+Within a cell the distance is at least $B_{\rm f}^{l-1}$ for
+$l$ remaining fine digits. At most one fine digit is lost.
+Thus $C$ can be taken independent of $k$.
+
+\subsection{Counting paths}
+\leavevmode\phantomsection\label{def:paths}
+Take $0<p'<e_{\rm c}$ and
+$0<q''<e_{\rm c}+e_{\rm f}-p'$. Write
+\begin{equation}\label{eq:tilt2}
+      \lambda=\sqrt{2p'/v_{\rm c}},\qquad
+      \mu=\sqrt{2q''/v_{\rm f}} .
+\end{equation}
+Require each coarse increment and the intervening increment to be
+at least $\lambda$ times its variance, and each fine increment
+to be at least $\mu$ times its variance. We claim a successful
+path exists with probability tending to one for each fixed $k$.
+
+\leavevmode\phantomsection\label{def:cost}
+Indeed a centered normal increment of variance
+$(w+o(1))\log n$, for fixed $w>0$, passes a threshold of
+$\lambda$ times its variance with probability
+$n^{-\lambda^2 w/2+o(1)}$ by the normal density and upper tail.
+The exponent of the expected number of successful descendants
+of the root after the first $l$ coarse generations is
+\begin{equation}\label{eq:ancestors}
+ \frac{l}{k}\left(e_{\rm c}
+        - p'\frac{1-u}{1-t}\right),\qquad 1\le l\le k,
+\end{equation}
+where $e_{\rm c}=2(1-u)$. This is positive. Immediately after
+the single intervening increment the exponent is $e_{\rm c}-p'>0$.
+After $l$ fine generations it is
+\[
+       e_{\rm c}-p'+\frac{l}{k}(e_{\rm f}-q''),
+              \qquad 1\le l\le k .
+\]
+It stays strictly positive, since it interpolates between two
+positive endpoints. Given the number surviving at one level, the
+next count is binomial with that many parents times the branching
+number as trials. This includes branching number one. Inductively
+the counts are at least $2^{-l'}$ times their unconditional means
+with high probability at every total depth $l'$. At each step
+the conditional mean on the preceding good event grows as a
+positive power, so the binomial variance suffices. The tree has
+only $2k+1$ levels here.
+
+A successful leaf has value at least
+\[
+      \big(\sqrt{2p'v_{\rm c}}+\sqrt{2q''v_{\rm f}}+o(1)\big)\log n.
+\]
+This also bounds the normalized expectation of the tree maximum
+from below in the limit, since the negative part is bounded by
+that of a single leaf, of expected size $O(\sqrt{\log n})$.
+\leavevmode\phantomsection\label{def:transfer}
+By \eqref{eq:gint} at a fixed tilt $s>0$, \eqref{eq:treecomp}
+and the bound of $n^2$ on the number of leaves,
+\begin{equation}\label{eq:transfer}
+ \frac{\E_\w M_n}{\log n}
+ \ \ge\ \frac{\E\max_x Y_x}{\log n}
+       -\frac2s-\frac{Cs}{4k}-o_{s,k}(1).
+\end{equation}
+Take $j\to\infty$, then $k\to\infty$ and finally $s\to\infty$.
+Now take the supremum over the strict cost choices, approximating
+the boundary from the interior. This proves the lower bound
+$\Phi_\beta(t)$ on the limit inferior along \eqref{eq:nrho}.
+We used no conditional independence of the field on the selected
+cells. Only the comparison tree has independent increments.
+
+Rational $t\in(0,A)$ are enough by continuity. Thus the upper
+bound is attained almost surely by this single law. Since the
+lower speed is also attained, all intermediate speeds follow by
+the downward crossing argument in Section~\ref{sec:interval}.
+This proves Theorem~\ref{th:sharp}.
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+Sufficiency is Theorem~\ref{th:positive}. For the converse,
+at $t=0$ the two allocations $p_0,e_{\rm c}$ agree. For positive
+small $t$,
+\begin{equation}\label{eq:slope}
+ e_{\rm c}-p_0=2(g_{\rm w}/\gh-1)t+O(t^2)>0.
+\end{equation}
+Consequently for such $t$
+\[
+     \Phi_\beta(t)^2
+       =4(1-\beta t/2)\big(\gh+(g_{\rm w}-\gh)t\big).
+\]
+The derivative at zero is strictly positive exactly when
+$\beta<2(g_{\rm w}/\gh-1)=2(\ch/c_- -1)$.
+The example in Theorem~\ref{th:sharp} then has two distinct
+limiting speeds.
+\end{proof}
+
+\begin{remark}[Why a single exceptional square can miss the threshold]
+A square of side $N^A$ by itself produces the contribution
+$2A\sqrt{g_{\rm w}}$. For a prescribed mixing power that
+contribution can be below $2\sqrt{\gh}$ even when the latter
+speed is not universal. Equation~\eqref{eq:slope} makes the coarse
+constraint inactive for small positive $t$. Below the threshold,
+the right derivative of $\Phi_\beta(t)^2$ at zero is positive.
+Many smaller squares then permit a favorable large-scale value
+and an unusually high inner peak to occur together.
+\end{remark}
+
+\section{The entire speed interval}\label{sec:interval}
+
+Return to the construction of Section~\ref{sec:law} with $A=1$.
+We prove that the endpoints in Theorem~\ref{th:interval} are
+\begin{equation}\label{eq:endpoints}
+              s_-=2\sqrt{\gh},\qquad s_+=2\sqrt{g_1}.
+\end{equation}
+
+\subsection{Upper bound without a large mark}
+\leavevmode\phantomsection\label{def:noactive}
+For the observation length $N$, let $j=j(N)$ be the largest
+index with $N_j/j^2\le N$, ignoring bounded initial sizes.
+Almost surely for all sufficiently large $N$ no scale greater
+than $j$ affects the edges meeting $D_N$. Indeed, for each
+$i$ the probability of a mark of that scale within distance
+$R_i+W+3$ of $[0,N_i/i^2]^2$ is $O(i^{-4})$. Sum over $i$
+and apply Borel--Cantelli. This argument also excludes the
+influence of future marks on any fixed enlargement of $D_N$
+by a bounded number of lattice steps, by countable intersection.
+
+Almost surely for all large $N$ at which the conductances on
+edges meeting $D_N$ coincide with $c^{<j}$,
+\begin{equation}\label{eq:emptysharp}
+             \max_{x\in D_N}\var H_x\le(\gh+o(1))\log N.
+\end{equation}
+To see this, use the fixed stream trial of \eqref{eq:trialU}
+with tolerance $\eta$, evaluated in the \emph{truncated} environment
+on the full lattice. Its entries and those of the associated cost
+matrix are bounded. The dependence scale is at most a fixed multiple
+of $B_j$ for large $j$, since the cylinder range is fixed. The
+expectation of each cost matrix entry tends to that for the full
+law, by coupling the two on a fixed neighborhood. In fact every
+fixed finite set of edges eventually agrees almost surely.
+In the cost sum at radii between $C B_j(\log N)^2$ and $4N$,
+apply \eqref{eq:conc} componentwise, with the fixed factor $C$
+large enough for the range. The error is $O(1)$ for all the poles
+simultaneously, eventually almost surely. The discarded near part
+costs $o(\log N)$ by \eqref{eq:oldsize}. Equations~\eqref{eq:dual}
+and \eqref{eq:means}, followed by $\eta\downarrow0$, give
+\eqref{eq:emptysharp}. The restriction of the trial is admissible
+regardless of the true weights beyond the edges meeting $D_N$.
+
+Together with \eqref{eq:universal} and the Gaussian upper bound,
+this gives $s_N=s_-+o(1)$ at such sizes. In particular it applies
+along $E_j^0$ at $N=N_j$. Along $E_j^1$ at the same lengths the
+periodic square and Theorem~\ref{th:count} give $s_N\ge s_+-o(1)$.
+We still need an upper bound covering all sizes and all interfaces.
+
+\subsection{How many sites can be near an interface?}
+\leavevmode\phantomsection\label{def:interface}
+Write $R=R_j$. Consider the perimeters of \emph{all} covering
+squares at scale $j$, including portions hidden by other squares
+of that scale. Use their face cells as closed unit squares in
+the plane. Let $\Delta_x$ be the maximum-norm distance from the
+lattice site $x$ to the union of these perimeters. Put
+\begin{equation}\label{eq:depth}
+            l_x=1\vee(\Delta_x\wedge R).
+\end{equation}
+If $\Delta_x$ is large compared with $W$, throughout a ball of
+radius $\Delta_x/2$ about $x$ the scale-$j$ covering list is
+constant, including at all faces involved in tapering the interior
+edges. There the weights on edges meeting $D_N$ are either
+$c^{<j}$ or a single exact periodic pattern. For the latter the
+winning priority is constant over the ball. No regularity of the
+union of the interfaces is needed.
+
+Almost surely, uniformly for $1\le l\le R$ and all large $N$,
+\begin{equation}\label{eq:tube}
+       \#\{x\in D_N:l_x\le l\}
+          \le C j^5 N^2\,l/R .
+\end{equation}
+For $l=R$ this is immediate. Otherwise each relevant perimeter
+contributes at most $C R l$ sites. The number of marks that can
+contribute is at most $Cj(1+N/N_j)^2$ eventually almost surely.
+Here is a simultaneous justification. For each integer $k\ge0$
+the count of scale-$j$ marks in $[-4\cdot2^kN_j,4\cdot2^kN_j]^2$
+has exponential moment at one at most $\exp(C4^k)$ by the product
+Bernoulli law. The chance it exceeds $C'j4^k$ is summable over
+$j,k$ for large $C'$. Choose the first $k$ with $2^kN_j\ge N$.
+As $N\ge N_j/j^2$, the resulting count is at most
+$Cj^5(N/N_j)^2$. Since $R\le N_j$, multiplying by $C R l$ gives
+\eqref{eq:tube}. The powers of $j$ are $N^{o(1)}$ uniformly.
+
+\subsection{A cost bound by distance to the interfaces}
+\begin{lemma}\label{le:depth}
+Almost surely, uniformly over $x\in D_N$ for all large $N$,
+\begin{equation}\label{eq:depthvar}
+   \var(H_x)\le g_1\log N+
+             (g_{\rm w}-g_1)\log(R/l_x)+o(\log N).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At radii below a fixed small multiple of $l_x$ use $J_I^x$ in the
+earlier medium, or $J_{C_{\rm p}}^x$ in a paired region. The
+respective costs are at most $\bg\log l_x+o(\log N)$ by
+\eqref{eq:oldann} and $g_1\log l_x+O(1)$ by
+Lemma~\ref{le:radial}. In the paired case switch to the isotropic
+current by radius $l_x/2$ using the bounded-cost construction in
+Section~\ref{sec:flows}. If $l_x$ is bounded in terms of $W$,
+use the isotropic current throughout and absorb the bounded inner
+cost. From this change to radius $R$ the worst bound is
+$g_{\rm w}\log(R/l_x)+O(1)$.
+
+Beyond radius $R$ we claim the cost of the isotropic current
+is at most
+\begin{equation}\label{eq:outer}
+                      \bg\log(N/R)+o(\log N).
+\end{equation}
+Indeed a change from $c^{<j}$ can only occur within $W+2$
+of a face covered by a scale-$j$ mark. The indicator of this
+enlarged coverage has expectation $O((R/N_j)^2)=o(1)$ and
+dependence scale $O(R+W)$. The change in the reciprocal
+conductance is bounded by a constant times this indicator.
+Use the worst bound between $R$ and $C(R+W)(\log N)^2$,
+at total cost $O(\log\log N+1)$, stopping at $4N$ if necessary.
+Farther out, \eqref{eq:conc} applies to the weighted indicators,
+simultaneously at all the poles, with squared radial flux as
+weight. Their total contribution is $o(\log N)$. Use
+\eqref{eq:oldann} for the earlier medium. This proves
+\eqref{eq:outer}. All trials are restricted to edges meeting
+$D_N$, and all comparisons for upper bounds use nonnegative costs
+on full annuli. Since $\bg<g_1$, adding the costs yields
+\eqref{eq:depthvar}.
+\end{proof}
+
+\leavevmode\phantomsection\label{def:balance}
+For a site put $y_x=\log(R/l_x)/\log N\in[0,1]$.
+For $y\in[0,1]$ there are at most $N^{2-y+o(1)}$ sites with
+$y_x\ge y$ by \eqref{eq:tube}, with none if the corresponding
+distance cutoff is below one. In the class $y\le y_x<y+\delta$
+the variance coefficient is at most
+$g_1[1+(K-1)(y+\delta)]+o(1)$ by \eqref{eq:depthvar}.
+The key inequality is
+\begin{equation}\label{eq:balance}
+ (2-y)[1+(K-1)y]
+       =2+(2K-3)y-(K-1)y^2\le 2,
+           \qquad 0\le y\le 1 ,
+\end{equation}
+by \eqref{eq:floor}. For any fixed $\eps>0$ choose a sufficiently
+fine finite grid of classes. The probability that a site in
+any class exceeds $(2\sqrt{g_1}+\eps)\log N$ then tends to zero,
+by the Gaussian union bound and \eqref{eq:balance}. This proves
+$\limsup s_N\le s_+$, with no conditioning on the number or
+positions of the marks.
+
+\subsection{Intermediate speeds and prescribed ratio}
+The liminf and limsup are now $s_-$ and $s_+$. Since $m_N$ is
+nondecreasing and $s_N$ is bounded,
+\[
+ s_{N+1}\ \ge\ s_N\frac{\log N}{\log(N+1)}=s_N-o(1).
+\]
+Every intermediate value is approached on downward crossings.
+This proves the interval assertion.
+
+\leavevmode\phantomsection\label{def:tune}
+Finally fix the desired $\Gamma>1$. Choose $a_{\rm min}>0$ small
+enough that $\sqrt{g_1(a_{\rm min})/g_0}>\Gamma$, with strict
+slack. Use a common $W$ valid for
+$a_{\rm min}\le a\le c_0$ and take $j_0$ large enough that
+$\sqrt{g_1(a_{\rm min})/\bg(a_{\rm min})}>\Gamma$.
+Under one coupling of the marks the weights vary uniformly
+Lipschitz continuously with $a$, and have a common positive lower
+bound. The effective coefficient in \eqref{eq:eff} is continuous
+as well. To see this, one may take the gradient closure on the
+common input space. Conditional expectation onto the conductances
+commutes with translations and decreases each weighted quadratic
+cost by Jensen's inequality. Hence this larger variational space
+does not change the infimum. Uniform comparison of the weights
+now compares the two infima by factors tending to one.
+At $a=c_0$ the ratio is one. By \eqref{eq:effbounds} at the lower
+endpoint it is greater than $\Gamma$.
+
+For clarity, the strict bound $\bg<g_1$ can be arranged on the
+whole parameter interval in which this intermediate value is
+sought. \phantomsection\label{def:uppera}
+Choose $a_{\rm max}<c_0$ so close to $c_0$ that
+$\sqrt{g_1(a_{\rm max})/g_0}<\Gamma$. Enlarge $j_0$ if necessary
+to make $\bg<g_1$ throughout $[a_{\rm min},a_{\rm max}]$ using
+compactness and $g_1>g_0$. Then the ratio crosses $\Gamma$ in
+this interval. Separately, taking any $a<c_0$ sufficiently close
+to $c_0$ and then $j_0$ sufficiently large gives the arbitrarily
+small contrast assertion. This completes
+Theorem~\ref{th:interval}.
+
+\section{Sampling the two speeds and following a ray}\label{sec:sampling}
+
+\subsection{Fixed multiples of the special lengths}
+\begin{proof}[Proof of Theorem~\ref{th:atoms}]
+Fix $u>0$ and consider $n_j=\lfloor uN_j\rfloor$. Let $I_j(u)$
+indicate at least one scale-$j$ mark whose lower left face corner
+lies in $[0,uN_j]^2$. Then
+\begin{equation}\label{eq:void}
+ \Q(I_j(u)=0)=(1-N_j^{-2})^{(\lfloor uN_j\rfloor+1)^2}
+                       \longrightarrow e^{-u^2}.
+\end{equation}
+The probability that such a mark or another of the same scale is
+within $3R_j+2W+10$ of the boundary of that square, from either
+side, is $O_u(R_j/N_j)$, summable in $j$. The expected number of
+pairs of marks at distance at most $4R_j+2W+10$ in the enlargement
+by this width is $O_u((R_j/N_j)^2)$, also summable. Almost surely
+for all large $j$, no mark is near the boundary and no pair is
+that close. By Section~\ref{sec:interval} there is no interference
+from later scales. Therefore either $I_j(u)=0$ and the upper bound
+\eqref{eq:emptysharp} applies, or $I_j(u)=1$ and an entire square
+of radius $\lfloor R_j/2\rfloor$ has a paired pattern in $D_{n_j}$.
+Using \eqref{eq:endpoints}, \eqref{eq:universal},
+Theorem~\ref{th:count} and the all-sizes upper bound, we get
+\begin{equation}\label{eq:indicator}
+       s_{n_j}=s_-+(s_+-s_-)I_j(u)+o(1)
+                  \qquad\Q\text{-almost surely}.
+\end{equation}
+
+For a fixed finite list of $u$ these events are nested within each
+$j$, and their joint distribution is determined by \eqref{eq:void}.
+The limiting threshold therefore has the stated tail. Equation
+\eqref{eq:self} and a union bound over the list give the joint
+annealed assertion by bounded convergence. Across $j$ the indicator
+vectors are independent. Their empirical frequencies converge
+almost surely to the limiting probabilities. For example the
+bounded-variable exponential estimate used in \eqref{eq:conc}
+gives a summable error bound for each fixed tolerance and each
+possible indicator vector. Equation~\eqref{eq:indicator} transfers
+these empirical limits to the means. This proves the theorem.
+\end{proof}
+
+In particular the annealed laws of $M_N/\log N$ themselves fail
+to converge along the full sequence. Two different fixed
+multipliers give different mixtures. The threshold describes
+finite-dimensional distributions only. No coupling in $N$ or
+functional convergence of the maximum process is asserted.
+
+\subsection{A fixed direction with exceptional endpoints}
+\leavevmode\phantomsection\label{def:res}
+Let $\RR(x,y)$ be free effective resistance in the infinite lattice,
+defined as the decreasing limit of minimum costs of a unit flow
+from $x$ to $y$ supported on the edges of larger and larger finite
+squares. Monotonicity follows by extending currents by zero. For
+$t>0$ define
+\begin{equation}\label{eq:phase}
+   C_t(x,y)=\exp\big(-t\RR(x,y)/2\big).
+\end{equation}
+This is the free Gaussian phase correlation. On each finite
+connected square pin one field value to zero and use the density
+from the internal edges only. The variance of a difference is
+the free resistance, by the same completion of squares as in
+\eqref{eq:dual} for a charge of sum zero. \phantomsection\label{def:complex}
+Thus, with $\mathrm i$ the imaginary unit, the expectation
+of $\exp(\mathrm i\sqrt t\,(H_x-H_y))$ tends to \eqref{eq:phase}.
+
+\begin{proposition}\label{pr:ray}
+For the stationary symmetric laws of Section~\ref{sec:effective},
+\begin{equation}\label{eq:typical}
+      \frac{\RR(0,n e_1)}{\log n}\longrightarrow 2\gh
+                   \qquad\text{in $\Q$-probability}.
+\end{equation}
+For the examples of Theorem~\ref{th:interval}, almost surely
+there are subsequences along which this ratio tends to
+$2\gh$ and to $\gh+g_1$, respectively. Thus the logarithmic
+decay exponent of $C_t(0,n e_1)$ need not exist almost surely
+even in a fixed coordinate direction.
+\end{proposition}
+
+\begin{proof}
+Write $y=ne_1$. The sum of the two Dirichlet variances on the
+disjoint squares $Q_{\lfloor n/10\rfloor}(0)$ and
+$Q_{\lfloor n/10\rfloor}(y)$ is a lower bound on $\RR(0,y)$.
+Indeed use their two optimal voltages with opposite signs.
+For the upper bound, use the difference $J_I^0-J_I^y$, repairing
+its boundary as in the proof of Lemma~\ref{le:metric} inside a
+square of radius $4n$ about zero. Add the two signed stream
+corrections of Lemma~\ref{le:trials} near the corresponding
+poles, cut off at distances between $n/10$ and $n/5$. Outside the
+two near regions all costs are $O_\eta(1)$. Inside each, the
+opposite flow and the boundary repair have size $O(1/n)$ and
+give bounded cross terms since the absolute current sum there
+is $O_\eta(n)$. These estimates produce a finitely supported
+unit flow. The corrected trial at zero has the upper coefficient
+$\gh+\eta/(2\pi)$ almost surely by the proof of
+Proposition~\ref{pr:fixed}. The same estimate holds at $y$
+in probability by stationarity. The lower bound uses that
+proposition at both endpoints in the same manner. Send $\eta$
+to zero to prove \eqref{eq:typical}. In particular a deterministic
+subsequence attains the limit almost surely, by taking summable
+failure probabilities.
+
+Now take $A=1$. Look for scale-$j$ marks in
+\begin{equation}\label{eq:bandray}
+           [j^5N_j,2j^5N_j]\times[-R_j/8,R_j/8].
+\end{equation}
+The expected count is comparable to $j^2$, and the probability
+of no mark is at most $\exp(-c j^2)$. The expected number of
+ordered pairs with the first mark there and another scale-$j$
+mark within distance $4R_j$ of it is $O(j^2(R_j/N_j)^2)=O(j^{-4})$.
+Both bounds are summable. For each $i$ the chance of a scale-$i$
+mark within distance $R_i+W+3$ of $[-N_i/i^2,N_i/i^2]^2$ is
+$O(i^{-4})$, by counting faces. For all large $j$ and all $i>j$
+this square contains \eqref{eq:bandray} enlarged by $2R_j$,
+by \eqref{eq:scales}. Borel--Cantelli thus excludes interference
+from higher scales there. Almost surely for each such $j$ choose
+the horizontal coordinate $n$ of one of the isolated marks.
+The pole $y=ne_1$ is in a paired region of radius at least
+$R_j/2$, with $\log R_j/\log n\to1$.
+
+The Dirichlet lower bound at zero is unchanged. At $y$ use
+Lemma~\ref{le:metric} on the smaller paired square for a lower
+coefficient $g_1$. For the flow upper bound use the same
+fixed-pole correction at zero. Around $y$ use the paired flow
+up to radius $R_j/10$ and switch to $J_I^y$ before $R_j/3$
+as in Section~\ref{sec:flows}. The remaining cost to distance
+$O(n)$ is $O(1+\log(n/R_j))=o(\log n)$. The repairs and cross
+terms are still bounded by the absolute current estimates.
+Taking the countable limit in the tolerance for the fixed pole
+gives the second subsequential value. Finally $g_1>\gh$ by
+\eqref{eq:effbounds}, and \eqref{eq:phase} gives the last claim.
+\end{proof}
+
+\section{Finite checks and an exact cancellation}\label{sec:checks}
+
+\leavevmode\phantomsection\label{def:finite}
+The following are small independent checks on the construction. They
+do not test a convergence rate. The script named at the end uses
+rational arithmetic. It takes $a=1/5,1/20,1/50$, both directions of
+pairing and both phases. In each case the width is
+$W=\lceil3q/(\kappa a)\rceil$. There are five possible untapered
+values at a face, including absence. Equation~\eqref{eq:face}
+gives unit site sums in all $3\cdot5^4=1875$ assignments around
+a point. Omitting the orientation sign fails in 1668 assignments.
+Testing each of the four site parities in the twelve patterns gives
+48 checks of the complete list of incident weights.
+For each positive coordinate direction, one can enumerate adjacent
+positive taper levels differing by at most one step, and also
+distinct winners reduced to the first step. The lower bound holds
+in all 56\,784 cases in this enumeration, including choices with
+zero neighbor. Indeed the widths are $38$, $600$ and $1725$ in order.
+There are $3W-2$ ordered adjacent level pairs and five further
+choices for the other face at a change of winner, for each of four
+patterns and two directions. Four of the checks of an abrupt cut to zero
+instead give nonpositive conductance. For the integer face field
+$f(x,y)=(17x^2+3xy+29y^3)\bmod 31$ the curl has zero divergence
+at all 289 sites of $\{-8,\ldots,8\}^2$. Reversing the sign of
+the vertical component gives nonzero divergence at all 289.
+
+\leavevmode\phantomsection\label{def:tiny}
+For a check involving the Gaussian projections, impose zero
+boundary off $\{0,\ldots,6\}\times\{0,1,2\}$. Condition on column
+three, with values $g_{\rm col}$. The residual fields are the
+independent Dirichlet fields of the two three-by-three squares.
+Subtract their block covariances from the full inverse and
+compare the remainder with the covariance of the conditional
+means computed using only the middle column. These matrices agree
+entry by entry in all twelve tests. Inside each small square,
+subtracting the one-dimensional projection for the function that
+is one on the central cross and one half at the corners leaves all
+increment variances within the cross unchanged.
+
+\leavevmode\phantomsection\label{def:columns}
+The conditional means at the two centers coincide identically, even in the absence
+of left-right reflection symmetry of the weights. Let $D_{\rm col}$
+be a diagonal block of the precision matrix for one column,
+the identity minus the vertical transition entries. Within either
+square write $f_0,f_1,f_2$ for the conditional means of the
+columns starting at the outer edge, and $t,s,t$ for the horizontal
+weights from the first column to the second, from the second to
+the third and from the third to the conditioning column. The
+equations are
+\[
+ D_{\rm col} f_0=t f_1,\qquad
+ D_{\rm col} f_1=t f_0+s f_2,\qquad
+ D_{\rm col} f_2=s f_1+t g_{\rm col}.
+\]
+Multiplying the middle equation by $D_{\rm col}$ gives
+\begin{equation}\label{eq:tiny}
+ \big(D_{\rm col}^2-(s^2+t^2)I\big)f_1=st\,g_{\rm col}.
+\end{equation}
+The left operator is invertible by eliminating the two outer
+blocks in the positive definite Dirichlet matrix. Exchanging
+$s,t$ has no effect. Each of the three pairs of entries at the
+same height in columns one and five thus has zero conditional-mean
+increment. Moving the second point from the center down one row
+gives a strictly positive variance, since distinct rows of the
+invertible map in \eqref{eq:tiny} are distinct and the column
+covariance is positive definite. The full field increment has
+positive variance in both cases. For example the full center
+difference at $a=1/5$ with horizontal pairing has variance
+$225/71$. Computing the edge cost of the unit dipole gives the
+same fraction. These checks distinguish exact cancellation of
+one component of the field from equality of two field values.
+
+\section{Open problems}\label{sec:open}
+
+\paragraph{Sharpness under unit site sums.}
+Fix a lower bound $0<c_-<1/4$, an attainable effective
+conductivity $\ch$ and a mixing exponent $\beta>0$. Among ergodic
+laws with square symmetry satisfying \eqref{eq:site} and
+\eqref{eq:mix}, what is the least deterministic upper bound on
+$\limsup_N s_N$ that holds almost surely for every such law?
+The construction attaining $S_\beta$ uses variable site sums.
+
+\paragraph{The scale of the centered maximum.}
+Suppose the hypotheses of Theorem~\ref{th:main} hold with
+$\beta>2(\ch/c_- -1)$. Does the family of quenched laws of
+\[
+ M_N-\sqrt{\gh}\big(2\log N-\tfrac34\log\log N\big)
+\]
+remain tight for almost every environment? The speed estimate
+alone allows errors larger than the second term.
+
+\paragraph{Local maxima at polynomial radii.}
+\leavevmode\phantomsection\label{def:rho}
+In Theorem~\ref{th:count} take $r_N=N^\rho$ with $0<\rho<A$.
+For which pairs $(\rho,v)$ in the stated height range does
+$\log(1+Z_N^{\rm loc})/\log N$ have a limit in field probability
+independent of the exterior, and what is that limit?
+Packing gives the upper bound $2(A-\rho)+o(1)$ on this ratio,
+since distinct peaks almost surely lie at least $r_N$ apart.
+
+\section*{Acknowledgments and funding}
+Supported by ERC 101041711, Simons, Convex Nexus Capital,
+ISF 2258/19, ISF 4101/25, and by Axia through the BRAG Research
+Partnership. Google Cloud provided computational resources for the
+wider research program through its education credits program
+(credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+Yitzchak Shmalo has an equity interest in Convex Nexus Capital
+and holds a management role there.
+
+\section*{Code and data availability}
+The paper's repository contains the programs in \texttt{code/}
+and the tables in \texttt{data/}. The program
+\texttt{check\_rare\_fields.py} generates \texttt{rare\_exact.csv}
+using only the Python standard library. It requires no external data.
+\par\sloppy The source of this paper, the programs and the data are at \url{https://github.com/yspennstate/oscillating-gaussian-free-field-extremes}. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo}.\par\fussy
+
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+The author set the research direction.
+OpenAI Codex (gpt-6.3-astra) helped select Biskup's problem,
+review the literature, develop the construction and proofs,
+write and revise the manuscript, and design, run and interpret
+the finite checks. Two further Codex sessions, separate from the writing session, each reviewed the manuscript on its own, and another Codex session revised the manuscript to answer their reports. Claude Sonnet 5.6 sessions (Anthropic) wrote the task descriptions for these later sessions and checked the revised manuscript. The author takes full responsibility for the content.
+
+\clearpage
+\begin{thebibliography}{9}
+\bibitem{ads}
+S. Andres, J.-D. Deuschel and M. Slowik.
+Green kernel asymptotics for two-dimensional random walks under
+random conductances.
+\emph{Electron. Commun. Probab.} \textbf{25} (2020), paper 58, 1--14.
+\href{https://arxiv.org/abs/1808.08126}{arXiv:1808.08126}.
+
+\bibitem{ass}
+S. Andres, M. Slowik and A.-L. Sokol.
+Scaling limit of the discrete Gaussian free field with degenerate
+random conductances.
+\href{https://arxiv.org/abs/2508.17369}{arXiv:2508.17369} (2025).
+
+\bibitem{ao}
+L.-P. Arguin and F. Ouimet.
+Extremes of the two-dimensional Gaussian free field with
+scale-dependent variance.
+\emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{13}
+(2016), 779--808.
+\href{https://arxiv.org/abs/1508.06253}{arXiv:1508.06253}.
+
+\bibitem{bis}
+M. Biskup.
+Extrema of the two-dimensional discrete Gaussian free field.
+In M. Barlow and G. Slade, eds.,
+\emph{Random Graphs, Phase Transitions, and the Gaussian Free Field},
+Springer Proceedings in Mathematics \& Statistics \textbf{304}
+(2020), 163--407.
+\href{https://arxiv.org/abs/1712.09972}{arXiv:1712.09972}.
+Problem 16.10 is on p.~224 of the preprint.
+
+\bibitem{bl}
+M. Biskup and O. Louidor.
+Full extremal process, cluster law and freezing for the
+two-dimensional discrete Gaussian free field.
+\emph{Adv. Math.} \textbf{330} (2018), 589--687.
+\href{https://arxiv.org/abs/1606.00510}{arXiv:1606.00510}.
+
+\bibitem{bli}
+M. Biskup and O. Louidor.
+On intermediate level sets of two-dimensional discrete Gaussian free field.
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{55}
+(2019), 1948--1987.
+\href{https://arxiv.org/abs/1612.01424}{arXiv:1612.01424}.
+
+\bibitem{ps}
+C.~F. Peter and M. Slowik.
+Scaling limits for nonlinear functionals of the discrete Gaussian
+free field with degenerate random conductances.
+\href{https://arxiv.org/abs/2605.10884}{arXiv:2605.10884v1} (2026).
+
+\bibitem{sz}
+F. Schweiger and O. Zeitouni.
+The maximum of log-correlated Gaussian fields in random environment.
+\emph{Comm. Pure Appl. Math.} \textbf{77} (2024), 2778--2859.
+\href{https://arxiv.org/abs/2205.07210}{arXiv:2205.07210}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\label{sec:notation}
+
+Each section number opens the section. The page link opens the equation or
+passage defining the entry. Quantities used with different meanings are listed
+in their own contexts.
+\par\medskip
+\small
+\setlength{\tabcolsep}{4.3pt}
+\renewcommand{\arraystretch}{1.15}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.231\linewidth}>{\raggedright\arraybackslash}p{.485\linewidth}rr@{}}
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endfirsthead
+\toprule
+Symbol or term & Meaning & Section & Definition \\
+\midrule
+\endhead
+\midrule
+\endfoot
+\endlastfoot
+$\Z^2,\ e,\ x\sim y$ & Square lattice, unoriented edge and nearest-neighbor relation. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:field]{p.~\pageref*{def:field}} \\[2pt]
+$c_e,\ c_-$ & Edge conductance and a fixed positive lower bound. Incident weights sum to one. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[eq:site]{p.~\pageref*{eq:site}} \\[2pt]
+$P,\ P_U,\ I,\ U$ & Walk kernel, killed kernel, identity and finite domain. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:walk]{p.~\pageref*{def:walk}} \\[2pt]
+$H^U,\ G_U$ & Zero-boundary Gaussian field and its covariance on $U$. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:walk]{p.~\pageref*{def:walk}} \\[2pt]
+DGFF & Discrete Gaussian free field with zero values outside the domain. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:walk]{p.~\pageref*{def:walk}} \\[2pt]
+$D,\ D_N,\ N$ & Unit square, lattice approximation and inverse mesh size. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:domain]{p.~\pageref*{def:domain}} \\[2pt]
+$H,\ M_N,\ m_N,\ s_N$ & Field in $D_N$, maximum, quenched mean maximum and that mean divided by $\log N$. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[eq:max]{p.~\pageref*{eq:max}} \\[2pt]
+$\w,\ \Q$ & Environment and its probability law. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:law]{p.~\pageref*{def:law}} \\[2pt]
+$\PP_\w,\ \E_\w$ & Probability and expectation with the environment fixed. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:law]{p.~\pageref*{def:law}} \\[2pt]
+$\Q\PP_\w,\ \oP(1)$ & Joint law and an error tending to zero in quenched probability. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:law]{p.~\pageref*{def:law}} \\[2pt]
+Quenched and annealed & The first law fixes the environment. The second averages over it. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:law]{p.~\pageref*{def:law}} \\[2pt]
+$\log$ & Natural logarithm. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:law]{p.~\pageref*{def:law}} \\[2pt]
+$s_-,\ s_+,\ \Gamma$ & Endpoints of the interval of speeds and their prescribed ratio. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[th:interval]{p.~\pageref*{th:interval}} \\[2pt]
+Mixing & Shifted events become independent in the limit of large separation. No uniform rate over all events is implicit. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:mixing]{p.~\pageref*{def:mixing}} \\[2pt]
+$\eps$ & Positive tolerance, chosen anew in estimates. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:tolerance]{p.~\pageref*{def:tolerance}} \\[2pt]
+$N_j,\ n_j,\ u$ & Special side lengths, rescaled lengths and a positive scale multiplier. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[th:atoms]{p.~\pageref*{th:atoms}} \\[2pt]
+$e^{-u^2},\ s_{n_j}$ & Lower atom probability and mean speed at the rescaled length. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[eq:atoms]{p.~\pageref*{eq:atoms}} \\[2pt]
+$\Law,\ \Longrightarrow,\ \delta_z$ & Probability law, weak convergence and unit mass at $z$. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:weak]{p.~\pageref*{def:weak}} \\[2pt]
+$T,\ \Prob$ & Threshold for the limiting joint law and probability on an auxiliary space. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:threshold]{p.~\pageref*{def:threshold}} \\[2pt]
+$c_+,\ \beta$ & Upper ellipticity bound and polynomial rate exponent for the box dependence bound. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:class]{p.~\pageref*{def:class}} \\[2pt]
+Divergence-form field & Gaussian field with precision given by the weighted Dirichlet energy, with no required site sums. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:class]{p.~\pageref*{def:class}} \\[2pt]
+$\Z,\ \R,\ i,\ k,\ l$ & Integers, reals and indices for sites, scales or sums. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:conventions]{p.~\pageref*{def:conventions}} \\[2pt]
+$\exp,\ e^u,\ \pi$ & Exponential function, its value at $u$ and the circle constant. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:conventions]{p.~\pageref*{def:conventions}} \\[2pt]
+$\lfloor u\rfloor,\ \lceil u\rceil$ & Integer rounding down and up. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:conventions]{p.~\pageref*{def:conventions}} \\[2pt]
+$|x|,\ |x|_\infty,\ |E|$ & Euclidean and maximum norms, and cardinality or area for a set. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:conventions]{p.~\pageref*{def:conventions}} \\[2pt]
+$Q_r(x)$ & Closed lattice square of maximum radius $r$ about $x$. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:conventions]{p.~\pageref*{def:conventions}} \\[2pt]
+Central half & Concentric square with half the side length, up to rounding. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:conventions]{p.~\pageref*{def:conventions}} \\[2pt]
+$C,\ C',\ c$ & Variable finite upper and positive lower constants. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:conventions]{p.~\pageref*{def:conventions}} \\[2pt]
+$O,\ o,\ \asymp$ & Bounded ratio, vanishing ratio and two-sided comparability. & \hyperref[sec:intro]{\S\,\ref*{sec:intro}} & \hyperref[def:conventions]{p.~\pageref*{def:conventions}} \\[2pt]
+$a_N,\ K_N,\ r_N$ & Common centering, positive scale for counts and Euclidean neighborhood radius. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:measures]{p.~\pageref*{def:measures}} \\[2pt]
+$H_x,\ H_y$ & Field values at the site and its comparison site. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:measures]{p.~\pageref*{def:measures}} \\[2pt]
+$\mathcal P_N$ & Sites attaining the maximum in their open radius-$r_N$ neighborhood. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[eq:peaks]{p.~\pageref*{eq:peaks}} \\[2pt]
+$\mu_N,\ \nu_N$ & Scaled count of all sites and unscaled count of local maxima in position and relative height. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[eq:mu]{p.~\pageref*{eq:mu}} \\[2pt]
+$\delta_{(x/N,H_x-a_N)}$ & Point mass at the rescaled site and its relative height. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[eq:mu]{p.~\pageref*{eq:mu}} \\[2pt]
+Subpower radius & The logarithm of $2+r_N$ is negligible compared with $\log N$. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:subpower]{p.~\pageref*{def:subpower}} \\[2pt]
+Nonzero limit & A locally finite random measure that is nonzero with positive probability. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:subpower]{p.~\pageref*{def:subpower}} \\[2pt]
+Compact tests & Continuous functions of compact support in position and height, with the upper endpoint included when specified. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:subpower]{p.~\pageref*{def:subpower}} \\[2pt]
+$g,\ \lambda$ & Proposed variance coefficient and fractional height for the intermediate-level assertion. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[eq:biscale]{p.~\pageref*{eq:biscale}} \\[2pt]
+$v$ & Speed of centering relative to $\log N$. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:speed]{p.~\pageref*{def:speed}} \\[2pt]
+$\beta,\ r,\ E,\ F$ & Prescribed mixing exponent, separation and events on the two sets of edges. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:boxmix]{p.~\pageref*{def:boxmix}} \\[2pt]
+$Z^D,\ \alpha,\ h,\ \dd h$ & Random spatial intensity, height decay rate, height and Lebesgue element. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:marksbl]{p.~\pageref*{def:marksbl}} \\[2pt]
+Cluster mark & Field differences from a local maximum, indexed by lattice displacements. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:marksbl]{p.~\pageref*{def:marksbl}} \\[2pt]
+$X_n,\ \bar g$ & Maximum on the centered square of radius $n$ and proposed variance coefficient in the conjecture. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:conjecture]{p.~\pageref*{def:conjecture}} \\[2pt]
+$C_{\rm HK}$ & Heat kernel constant in the uniform Green function bound of Peter and Slowik. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:ps]{p.~\pageref*{def:ps}} \\[2pt]
+$p,q$ & Moment orders for the conductance and its reciprocal. & \hyperref[sec:measures]{\S\,\ref*{sec:measures}} & \hyperref[def:conjecture]{p.~\pageref*{def:conjecture}} \\[2pt]
+$c_0,\ a,\ q,\ b'$ & Simple walk weight, weak edge weight, decrease from $c_0$ and strong paired edge weight. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:pair]{p.~\pageref*{def:pair}} \\[2pt]
+$h,\ C_{\rm p}$ & Harmonic mean along the paired direction and the diagonal matrix of the periodic pattern. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:paired]{p.~\pageref*{eq:paired}} \\[2pt]
+$\diag$ & Matrix with the specified diagonal and zero off the diagonal. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:paired]{p.~\pageref*{eq:paired}} \\[2pt]
+$g_0,\ g_1$ & Logarithmic variance coefficients of the simple walk and the paired pattern. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:paired]{p.~\pageref*{eq:paired}} \\[2pt]
+Paired pattern & Aligned alternating strong and weak edges along one axis, with weak edges along the other. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:pair]{p.~\pageref*{def:pair}} \\[2pt]
+$f,\ f',\ F^{\rm p}$ & Adjacent unit faces and the periodic face values for a selected pairing. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:face]{p.~\pageref*{def:face}} \\[2pt]
+$F,\ \sigma_e$ & Actual face values and orientation sign in the conductance formula. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:face]{p.~\pageref*{eq:face}} \\[2pt]
+$A,\ j,\ j_0,\ R_j$ & Radius exponent, scale index, first scale and covering radius. The associated length is $N_j$. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:scales]{p.~\pageref*{def:scales}} \\[2pt]
+$N_j^{-2}$ & Independent marking probability per face at scale $j$. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:marks]{p.~\pageref*{def:marks}} \\[2pt]
+$L(f)$ & Winning mark at face $f$, or zero. Larger scales win, with priority breaking ties. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:marks]{p.~\pageref*{def:marks}} \\[2pt]
+Priority and phase & Uniform tie breaker at one scale and the offset of a pairing relative to its mark. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:marks]{p.~\pageref*{def:marks}} \\[2pt]
+$W,\ w(f)$ & Width of the transition region and the factor multiplying the winning periodic face value. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:taper]{p.~\pageref*{eq:taper}} \\[2pt]
+$F^{\rm p}_{L(f)}$ & Periodic face value prescribed by the winning mark. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:taper]{p.~\pageref*{eq:taper}} \\[2pt]
+$\dist_\infty$ & Distance in the maximum norm, with distance to the empty set taken to be infinite. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:taper]{p.~\pageref*{eq:taper}} \\[2pt]
+$\kappa,\ g_{\rm w},\ K$ & Relative margin at the lower bound, worst isotropic coefficient and its ratio to $g_1$. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:floor]{p.~\pageref*{eq:floor}} \\[2pt]
+$p,\ \bg$ & Upper bound for coverage next to one edge and the resulting variance upper coefficient away from a large mark. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:gap]{p.~\pageref*{eq:gap}} \\[2pt]
+$b,\ d$ & Upper speed bound without a current mark and speed from the interior of one marked square. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[eq:speeds]{p.~\pageref*{eq:speeds}} \\[2pt]
+$L_1,\ L_2,\ L_i$ & Two disjoint closed interior squares of positive area. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:events]{p.~\pageref*{def:events}} \\[2pt]
+$E_j^0,\ E_j^i$ & No scale-$j$ mark in the enlarged square, or exactly one lying in the chosen part of $NL_i$. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:events]{p.~\pageref*{def:events}} \\[2pt]
+$e^{-9}$ & Limiting probability of no mark of the current scale in the enlarged square. & \hyperref[sec:law]{\S\,\ref*{sec:law}} & \hyperref[def:events]{p.~\pageref*{def:events}} \\[2pt]
+$e_i,\ z,\ \nabla f(e)$ & Coordinate vector, initial vertex and forward difference of a function on an oriented edge. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:energy]{p.~\pageref*{def:energy}} \\[2pt]
+$J,\ \Div J$ & Signed edge current and outgoing minus incoming current at a site. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:energy]{p.~\pageref*{def:energy}} \\[2pt]
+$\EE,\ \EE^\vee$ & Energy of a voltage and cost of a flow, with each edge counted once. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[eq:energy]{p.~\pageref*{eq:energy}} \\[2pt]
+$\zeta,\ \var,\ \ip{\cdot}{\cdot}$ & Charge vector, conditional variance and ordinary Euclidean inner product. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:charge]{p.~\pageref*{def:charge}} \\[2pt]
+$\zeta_x,\ H^U_x$ & Charge and field at a site of the finite domain. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:charge]{p.~\pageref*{def:charge}} \\[2pt]
+Energy projection & Orthogonal projection in the inner product with squared norm $\EE$. It splits the Gaussian field into independent parts. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:proj]{p.~\pageref*{def:proj}} \\[2pt]
+$\det,\ \mathsf T$ & Determinant and the superscript for transpose. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:radial]{p.~\pageref*{def:radial}} \\[2pt]
+$B,\ g(B),\ \rho_B$ & Positive diagonal matrix, logarithmic coefficient and its elliptic radius. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[eq:flow]{p.~\pageref*{eq:flow}} \\[2pt]
+$\nabla_{\R^2},\ j_B$ & Continuous gradient and outward flux density of strength one. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[eq:flow]{p.~\pageref*{eq:flow}} \\[2pt]
+$J_B^x,\ J_I^x$ & Flux integrated across cell sides from source $x$, and its isotropic case. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:latticeflux]{p.~\pageref*{def:latticeflux}} \\[2pt]
+$\delta_x$ & Unit source at the lattice pole. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:latticeflux]{p.~\pageref*{def:latticeflux}} \\[2pt]
+Wired boundary & Exterior endpoints can absorb current without individual flux constraints. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:latticeflux]{p.~\pageref*{def:latticeflux}} \\[2pt]
+$z_e,\ r,\ t$ & Edge midpoint, inner and outer radii in the annular energy estimates. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[le:radial]{p.~\pageref*{le:radial}} \\[2pt]
+$s,\theta,\mathbf e_r$ & Euclidean radius, polar angle and radial unit vector in the change of current. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:switch]{p.~\pageref*{def:switch}} \\[2pt]
+$\phi,\ \Phi,\ \nabla^\perp$ & Angular flux difference, its periodic primitive and clockwise rotated gradient. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:switch]{p.~\pageref*{def:switch}} \\[2pt]
+$Q_R(z),\ R$ & Periodic square with center $z$ and radius $R$, inside a potentially different medium. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[le:metric]{p.~\pageref*{le:metric}} \\[2pt]
+$\xi,\ \Psi,\ c^{\rm p}$ & Periodic displacement, corrected coordinate and periodic extension of the conductances. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[eq:coord]{p.~\pageref*{eq:coord}} \\[2pt]
+$z',\ z'_1,\ z'_2$ & Lattice point and coordinates in the periodic correction. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[eq:coord]{p.~\pageref*{eq:coord}} \\[2pt]
+$f,\ [\cdot]_+,\ \vee,\ \wedge$ & Truncated voltage, positive part, maximum and minimum. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[eq:volt]{p.~\pageref*{eq:volt}} \\[2pt]
+$\ell$ & Euclidean distance between the two poles. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:length]{p.~\pageref*{def:length}} \\[2pt]
+Dipole & Unit source and sink used to bound the variance of a field difference. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:length]{p.~\pageref*{def:length}} \\[2pt]
+$Y_z,\ B,\ s,\ w_z$ & Bounded local array, dependence scale, radial cutoff and deterministic weights. & \hyperref[sec:quiet]{\S\,\ref*{sec:quiet}} & \hyperref[def:concentration]{p.~\pageref*{def:concentration}} \\[2pt]
+$\E$ & Expectation under the input law or the indicated probability distribution. & \hyperref[sec:quiet]{\S\,\ref*{sec:quiet}} & \hyperref[def:concentration]{p.~\pageref*{def:concentration}} \\[2pt]
+$x$ & Pole from which the weight cutoff is measured. & \hyperref[sec:quiet]{\S\,\ref*{sec:quiet}} & \hyperref[def:concentration]{p.~\pageref*{def:concentration}} \\[2pt]
+$c^{<j},\ Y^{<j}_e$ & Conductances from earlier scales alone and indicator that one of these scales covers a flanking face. & \hyperref[sec:quiet]{\S\,\ref*{sec:quiet}} & \hyperref[def:old]{p.~\pageref*{def:old}} \\[2pt]
+$B_j$ & Dependence scale of the earlier marks and their tapered conductances. & \hyperref[sec:quiet]{\S\,\ref*{sec:quiet}} & \hyperref[def:range]{p.~\pageref*{def:range}} \\[2pt]
+$R_{j_0-1}$ & Zero radius convention before the first marking scale. & \hyperref[sec:quiet]{\S\,\ref*{sec:quiet}} & \hyperref[def:range]{p.~\pageref*{def:range}} \\[2pt]
+$J,\ D_{\rm b}(v)$ & Bounded relative-height interval and the power in the upper bound on its expected count away from a mark. & \hyperref[sec:quiet]{\S\,\ref*{sec:quiet}} & \hyperref[def:quietJ]{p.~\pageref*{def:quietJ}} \\[2pt]
+$S_m,\ X,\ X_i,\ g$ & Square of side $m$, Gaussian array, its entries and the increment coefficient. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:gauss]{p.~\pageref*{def:gauss}} \\[2pt]
+$\bar X,\ Z_m(t)$ & Spatial average and sum of exponential weights at tilt $t$. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:partition]{p.~\pageref*{def:partition}} \\[2pt]
+$q',\ \delta$ & Target speed in array units and half-width in units of $\log m$. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[eq:gband]{p.~\pageref*{eq:gband}} \\[2pt]
+$S$ & Subset of the array of uniformly positive relative size. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[eq:gweak]{p.~\pageref*{eq:gweak}} \\[2pt]
+$D_{ik}$ & Mean squared increment between two indices, also used for comparison arrays. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[eq:gmean]{p.~\pageref*{eq:gmean}} \\[2pt]
+$F,\ G,\ G',\ G_\theta,\ L$ & Function, independent standard Gaussians, their rotation and a bound on the gradient. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:rotation]{p.~\pageref*{def:rotation}} \\[2pt]
+$U,\ V,\ W_\theta,\ \theta$ & Comparison arrays, their Gaussian interpolation and interpolation parameter. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:interpolate]{p.~\pageref*{def:interpolate}} \\[2pt]
+$\pi_i,\ D^U,\ D^V$ & Normalized exponential weights and squared increment arrays for the two fields. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:interpolate]{p.~\pageref*{def:interpolate}} \\[2pt]
+$B,\ k,\ l$ & Even base, number of digits and remaining levels at the separation of two leaves. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:digits]{p.~\pageref*{def:digits}} \\[2pt]
+$V_i,\ B^k$ & Path sum at leaf $i$ and side of the initial digit square. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:digits]{p.~\pageref*{def:digits}} \\[2pt]
+Spaced digit tree & Coordinate digits separated by two give a branching subset with controlled distances. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:digits]{p.~\pageref*{def:digits}} \\[2pt]
+$\delta',\ u$ & Narrower height tolerance and positive change in the exponential tilt. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:tiltband]{p.~\pageref*{def:tiltband}} \\[2pt]
+$D^X,\ D^V$ & Mean squared increments of the original array and the digit tree. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:digits]{p.~\pageref*{def:digits}} \\[2pt]
+$\alpha_B$ & Expected largest one-generation increment in the Gaussian digit tree. & \hyperref[sec:gauss]{\S\,\ref*{sec:gauss}} & \hyperref[def:alphaB]{p.~\pageref*{def:alphaB}} \\[2pt]
+$Q,\ J$ & Central half of the periodic square and the fixed interval of relative heights for counting. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[th:count]{p.~\pageref*{th:count}} \\[2pt]
+$Z_N^{\rm loc},\ D_A(v)$ & Count of local maxima in the interval and its exponent in the observation length $N$. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[eq:count]{p.~\pageref*{eq:count}} \\[2pt]
+$\tau,\ s,\ x_i,\ m$ & Small exponent, radius of a Dirichlet box, its center and number of boxes along a side. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[def:fine]{p.~\pageref*{def:fine}} \\[2pt]
+$Q_s(x_i)$ & Dirichlet square of radius $s$ about the chosen site. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[def:fine]{p.~\pageref*{def:fine}} \\[2pt]
+$H^0,\ H^i_{\rm in}$ & Common Gaussian remainder and independent zero-boundary piece in box $i$. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[eq:pieces]{p.~\pageref*{eq:pieces}} \\[2pt]
+$t,\ C_i$ & Core radius and central square in Dirichlet box $i$. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[def:plateau]{p.~\pageref*{def:plateau}} \\[2pt]
+$\psi_i$ & Voltage equal to one on the core and decreasing logarithmically to zero. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[eq:plateau]{p.~\pageref*{eq:plateau}} \\[2pt]
+Core and plateau & Central square and the constant part of the voltage, where a random shift preserves comparisons. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[def:plateau]{p.~\pageref*{def:plateau}} \\[2pt]
+$Y^i,\ \xi_i,\ \mathcal N$ & Field after removal of the shift, shift amplitude and normal law specified by mean and variance. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[eq:shift]{p.~\pageref*{eq:shift}} \\[2pt]
+$F_\tau(v)$ & Power in the lower bound for the number of possible centers, before shifting the core maxima. & \hyperref[sec:peak]{\S\,\ref*{sec:peak}} & \hyperref[eq:centerband]{p.~\pageref*{eq:centerband}} \\[2pt]
+$D_1(v)$ & Peak exponent at full logarithmic scale. & \hyperref[sec:failproof]{\S\,\ref*{sec:failproof}} & \hyperref[eq:strict]{p.~\pageref*{eq:strict}} \\[2pt]
+$v_0$ & Auxiliary height speed strictly between the two bounds in the test at infinity. & \hyperref[sec:failproof]{\S\,\ref*{sec:failproof}} & \hyperref[def:vzero]{p.~\pageref*{def:vzero}} \\[2pt]
+$T_i,\ \partial_i,\ \partial_i^*$ & Translation of observables, its difference from identity and the adjoint difference. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[def:station]{p.~\pageref*{def:station}} \\[2pt]
+Cylinder function & Observable of finitely many conductances. Trial functions below are bounded. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[def:station]{p.~\pageref*{def:station}} \\[2pt]
+$\partial,\ \cG$ & Stationary gradient and closure of gradients in the mean-square norm. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[def:station]{p.~\pageref*{def:station}} \\[2pt]
+$T_z$ & Translation of an observable to lattice site $z$. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[def:translate]{p.~\pageref*{def:translate}} \\[2pt]
+$\mathsf C,\ C_*,\ u$ & Local diagonal conductance matrix, effective matrix and an imposed mean vector. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[eq:eff]{p.~\pageref*{eq:eff}} \\[2pt]
+$\ch,\ \gh$ & Effective scalar conductivity and the corresponding logarithmic Green coefficient. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[eq:scalar]{p.~\pageref*{eq:scalar}} \\[2pt]
+$\mathcal B,\ w,\ \cS$ & Stationary curl, face function and closed span of curls. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[def:curl]{p.~\pageref*{def:curl}} \\[2pt]
+$\oplus,\ L^2(\Q;\R^2)$ & Orthogonal sum and space of square-integrable stationary vectors. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[eq:decomp]{p.~\pageref*{eq:decomp}} \\[2pt]
+$v_1,\ v_2,\ v_k$ & Components of the vector orthogonal to constants, gradients and curls. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[def:orth]{p.~\pageref*{def:orth}} \\[2pt]
+$v_u,\ C_*^{-1}$ & Minimizing gradient at mean $u$ in the primal problem and reciprocal effective matrix in the dual problem. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[def:min]{p.~\pageref*{def:min}} \\[2pt]
+$\eta,\ \chi_i,\ \gamma_i$ & Error tolerance and bounded potential and stream functions for the two unit directions. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[def:approx]{p.~\pageref*{def:approx}} \\[2pt]
+$\mathsf A,\ \mathsf B,\ A_i,\ B_i$ & Trial matrices for the two problems and their respective columns. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[eq:approx]{p.~\pageref*{eq:approx}} \\[2pt]
+$\mathsf V,\ \mathsf U$ & Local cost matrices of the voltage and flow trials. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[eq:localcost]{p.~\pageref*{eq:localcost}} \\[2pt]
+$v(y)$ & Gradient of the decreasing radial logarithmic voltage away from its cutoffs. & \hyperref[sec:effective]{\S\,\ref*{sec:effective}} & \hyperref[eq:trialV]{p.~\pageref*{eq:trialV}} \\[2pt]
+$j_I(y)$ & Ordinary radial density $y/(2\pi|y|^2)$ used for the stream trial. & \hyperref[sec:flows]{\S\,\ref*{sec:flows}} & \hyperref[def:isoflux]{p.~\pageref*{def:isoflux}} \\[2pt]
+$t$ & Logarithmic fraction of the observation length occupied by the largest bad scale at a site in the upper bound. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[eq:positive]{p.~\pageref*{eq:positive}} \\[2pt]
+$g_{\rm w}$ & Worst isotropic coefficient for the given lower bound in the general energy model. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[def:worst]{p.~\pageref*{def:worst}} \\[2pt]
+$Y,\ \overline Y,\ T$ & Bounded observable, upper average limit and a measure-preserving shift in the ergodic argument. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[def:ergaver]{p.~\pageref*{def:ergaver}} \\[2pt]
+$h_n,\ f,\ \one$ & Largest partial sum including zero, function averaged and indicator. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[def:ergaver]{p.~\pageref*{def:ergaver}} \\[2pt]
+$r_0$ & Minimum radius for the fixed-pole lower bound on a positive density of sites. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[def:rzero]{p.~\pageref*{def:rzero}} \\[2pt]
+$l,\ \delta,\ Y,\ f$ & Block side, deviation threshold, local observable and fixed rescaled weight in the mixing estimate. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[le:rate]{p.~\pageref*{le:rate}} \\[2pt]
+$M,\ \alpha$ & Bound on the centered observable and initial power of decay of its deviation probability. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[def:block]{p.~\pageref*{def:block}} \\[2pt]
+$k,\ k^2$ & Subdivisions per side and total number of subsquares. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[def:subdivide]{p.~\pageref*{def:subdivide}} \\[2pt]
+Bad annulus, $L(x)$ & Excess in the stream trial on a dyadic annulus, and the largest offending inner radius with default one. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[def:bad]{p.~\pageref*{def:bad}} \\[2pt]
+$l$ & Dyadic inner radius of a trial annulus. & \hyperref[sec:positive]{\S\,\ref*{sec:positive}} & \hyperref[def:bad]{p.~\pageref*{def:bad}} \\[2pt]
+$A,\ t$ & Largest possible exceptional length exponent and the exponent being tested in the energy model. & \hyperref[sec:sharp]{\S\,\ref*{sec:sharp}} & \hyperref[def:twoscale]{p.~\pageref*{def:twoscale}} \\[2pt]
+$e_{\rm c},\ e_{\rm f}$ & Exponents for the number of exceptional blocks and the number of sites per block. & \hyperref[sec:sharp]{\S\,\ref*{sec:sharp}} & \hyperref[eq:blockvars]{p.~\pageref*{eq:blockvars}} \\[2pt]
+$v_{\rm c},\ v_{\rm f}$ & Upper variance coefficients for the part shared within a block and the part varying within it. & \hyperref[sec:sharp]{\S\,\ref*{sec:sharp}} & \hyperref[eq:blockvars]{p.~\pageref*{eq:blockvars}} \\[2pt]
+$p',\ \Phi_\beta(t),\ S_\beta$ & Cost assigned to a block height, maximal speed at one scale and supremal upper speed over scales. & \hyperref[sec:sharp]{\S\,\ref*{sec:sharp}} & \hyperref[eq:phi]{p.~\pageref*{eq:phi}} \\[2pt]
+$p_0$ & Allocation obtained before imposing the bound on the number of blocks. & \hyperref[sec:sharp]{\S\,\ref*{sec:sharp}} & \hyperref[eq:phiopt]{p.~\pageref*{eq:phiopt}} \\[2pt]
+$\lambda,\ \mu$ & Positive ordered exponential tilts for blocks and sites in the dual formula. & \hyperref[sec:sharp]{\S\,\ref*{sec:sharp}} & \hyperref[eq:dualphi]{p.~\pageref*{eq:dualphi}} \\[2pt]
+$U_i,\ V_{ik}$ & Independent Gaussian variables assigned to the groups and to individual sites in the upper comparison. & \hyperref[sec:sharp]{\S\,\ref*{sec:sharp}} & \hyperref[eq:twonormal]{p.~\pageref*{eq:twonormal}} \\[2pt]
+$n,\ m$ & Numbers of groups and upper bound on sites per group for the comparison inequality. & \hyperref[sec:sharp]{\S\,\ref*{sec:sharp}} & \hyperref[eq:tilts]{p.~\pageref*{eq:tilts}} \\[2pt]
+Ordered tilts & The group tilt is at most the site tilt, so their ratio gives a concave power. & \hyperref[sec:sharp]{\S\,\ref*{sec:sharp}} & \hyperref[eq:tilts]{p.~\pageref*{eq:tilts}} \\[2pt]
+$c_{\rm h}$ & Background edge conductance tuned to obtain the prescribed effective coefficient for the energy model. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[def:scalar]{p.~\pageref*{def:scalar}} \\[2pt]
+$r_1,\ r_2$ & Inner and outer radii in the truncated environment. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[def:trunc]{p.~\pageref*{def:trunc}} \\[2pt]
+$n,\ u,\ R,\ D'$ & Observation size chosen for exponent $t$, spacing exponent, covering radius and side of the cells in which marks are sought. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[eq:nrho]{p.~\pageref*{eq:nrho}} \\[2pt]
+$k,\ B_{\rm c},\ B_{\rm f}$ & Depth in each branching region and the even digit bases on the cell grid and within cells. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[def:tree2]{p.~\pageref*{def:tree2}} \\[2pt]
+$Y_x$ & Leaf sum on the two branching trees with a common increment for the intervening lengths. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[def:tree2]{p.~\pageref*{def:tree2}} \\[2pt]
+Unbranched level & One extra Gaussian increment per cell, shared by its final leaves. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[def:tree2]{p.~\pageref*{def:tree2}} \\[2pt]
+$p',\ q''$ & Strictly interior Gaussian costs assigned to the first and second portions of a path. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[def:paths]{p.~\pageref*{def:paths}} \\[2pt]
+$\lambda,\ \mu$ & Thresholds per unit variance for the two portions of a path in the lower bound. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[eq:tilt2]{p.~\pageref*{eq:tilt2}} \\[2pt]
+$w$ & Variance per logarithmic unit of one tree increment. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[def:cost]{p.~\pageref*{def:cost}} \\[2pt]
+$l,\ l'$ & Depth within a branching part and depth in the entire tree. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[eq:ancestors]{p.~\pageref*{eq:ancestors}} \\[2pt]
+$s$ & Positive tilt used to transfer the maximum estimate from the tree. & \hyperref[sec:attain]{\S\,\ref*{sec:attain}} & \hyperref[def:transfer]{p.~\pageref*{def:transfer}} \\[2pt]
+$j(N)$ & Largest scale index with $N_j/j^2\le N$, the current scale for the all-sizes bound. & \hyperref[sec:interval]{\S\,\ref*{sec:interval}} & \hyperref[def:noactive]{p.~\pageref*{def:noactive}} \\[2pt]
+$R,\ \Delta_x$ & Current covering radius and distance to the nearest current-scale perimeter. & \hyperref[sec:interval]{\S\,\ref*{sec:interval}} & \hyperref[def:interface]{p.~\pageref*{def:interface}} \\[2pt]
+$l_x$ & Distance to the interfaces clipped to the range from one to $R$. & \hyperref[sec:interval]{\S\,\ref*{sec:interval}} & \hyperref[eq:depth]{p.~\pageref*{eq:depth}} \\[2pt]
+$y_x,\ y$ & Logarithmic deficit in the interface distance and its class lower endpoint. & \hyperref[sec:interval]{\S\,\ref*{sec:interval}} & \hyperref[def:balance]{p.~\pageref*{def:balance}} \\[2pt]
+$a_{\rm min}$ & Lower endpoint for tuning the weak weight to realize the speed ratio. & \hyperref[sec:interval]{\S\,\ref*{sec:interval}} & \hyperref[def:tune]{p.~\pageref*{def:tune}} \\[2pt]
+$a_{\rm max}$ & Upper endpoint of the tuning interval for the weak weight. & \hyperref[sec:interval]{\S\,\ref*{sec:interval}} & \hyperref[def:uppera]{p.~\pageref*{def:uppera}} \\[2pt]
+$I_j(u)$ & Indicator that the scale-$j$ mark count in the square of side $uN_j$ is positive. & \hyperref[sec:sampling]{\S\,\ref*{sec:sampling}} & \hyperref[eq:void]{p.~\pageref*{eq:void}} \\[2pt]
+$\RR(x,y)$ & Free infinite-network resistance between two vertices. & \hyperref[sec:sampling]{\S\,\ref*{sec:sampling}} & \hyperref[def:res]{p.~\pageref*{def:res}} \\[2pt]
+$t,\ C_t(x,y)$ & Positive phase parameter and limiting free Gaussian phase correlation. & \hyperref[sec:sampling]{\S\,\ref*{sec:sampling}} & \hyperref[eq:phase]{p.~\pageref*{eq:phase}} \\[2pt]
+$\mathrm i$ & Imaginary unit in the Gaussian characteristic function. & \hyperref[sec:sampling]{\S\,\ref*{sec:sampling}} & \hyperref[def:complex]{p.~\pageref*{def:complex}} \\[2pt]
+$n,\ n e_1$ & Integer separation and moving endpoint on the horizontal ray. & \hyperref[sec:sampling]{\S\,\ref*{sec:sampling}} & \hyperref[eq:typical]{p.~\pageref*{eq:typical}} \\[2pt]
+Ray search region & Strip of possible centers for an isolated large mark meeting the positive horizontal ray. & \hyperref[sec:sampling]{\S\,\ref*{sec:sampling}} & \hyperref[eq:bandray]{p.~\pageref*{eq:bandray}} \\[2pt]
+$f(x,y)$ & Integer face field for the divergence checks. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \hyperref[def:finite]{p.~\pageref*{def:finite}} \\[2pt]
+$g_{\rm col}$ & Values on the conditioning column of the finite network. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \hyperref[def:tiny]{p.~\pageref*{def:tiny}} \\[2pt]
+$D_{\rm col}$ & Diagonal block of the precision for one column. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \hyperref[def:columns]{p.~\pageref*{def:columns}} \\[2pt]
+$f_0,\ f_1,\ f_2$ & Conditional mean columns of a three-by-three block, ordered from the outside. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \hyperref[def:columns]{p.~\pageref*{def:columns}} \\[2pt]
+$s,\ t$ & Alternating horizontal weights in the finite cancellation identity. & \hyperref[sec:checks]{\S\,\ref*{sec:checks}} & \hyperref[def:columns]{p.~\pageref*{def:columns}} \\[2pt]
+$\rho$ & Power of observation size in the polynomial neighborhood radius. & \hyperref[sec:open]{\S\,\ref*{sec:open}} & \hyperref[def:rho]{p.~\pageref*{def:rho}} \\[2pt]
+\bottomrule
+\end{longtable}
+\end{document}
